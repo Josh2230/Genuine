@@ -19,6 +19,9 @@
 
 package org.mental_health;
 
+import org.mental_health.AppModel;
+import org.mental_health.AppView;
+
 public class AppController {
     private AppModel theModel;
     private AppView theView;
