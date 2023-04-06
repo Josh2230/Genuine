@@ -21,19 +21,35 @@ package org.mental_health;
 
 public class AppController {
     private AppModel theModel;
+    private AppView theView;
 
+    /**
+     * create a new AppController that will instantiate the model and the view
+     * @param theModel
+     * @param theView
+     */
     public AppController(AppModel theModel, AppView theView){
         this.theModel = theModel;
+        this.theView = theView;
     }
 
+    /**
+     * handle the event handlers
+     */
     private void initEventHandlers(){
 
     }
 
+    /**
+     * create bindings as necessary
+     */
     private void initBindings(){
 
     }
 
+    /**
+     * handle the event handlers to the actual action
+     */
     private void handleActionEvents(){
 
     }

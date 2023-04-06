@@ -61,10 +61,10 @@ public class AppMain extends Application {
         Scene scene = new Scene(this.theView.getRoot());
 
         scene.getStylesheets().add(
-                getClass().getResource("/lab10/tempconvertermvc.css")
+                getClass().getResource("/final_project/final_project.css")
                         .toExternalForm());
 
-        primaryStage.setTitle("Temperature Calculator");
+        primaryStage.setTitle("Mental Health App");
         primaryStage.setScene(scene);
         primaryStage.sizeToScene();
         primaryStage.show();
