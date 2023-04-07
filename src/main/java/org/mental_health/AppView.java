@@ -50,6 +50,7 @@ public class AppView {
     private Label moodQuestion;
     private HBox moodLabels;
     private Label lblText;
+    private Label habitTrackingLabel;
 
     /**
      * Create the container for the checkboxes and the graph next to it.
@@ -92,8 +93,12 @@ public class AppView {
         hMoodsQuestionBox = new HBox();
         moodLabels = new HBox();
 
+
         // create the question label
         moodQuestion = new Label("How are you feeling today?");
+
+        // Create the label for habit tracking
+        habitTrackingLabel = new Label("Today's Habit Tracker");
 
         // add the label and HBoxes to the CSS file
         moodQuestion.getStyleClass().add("hmoods-question");
@@ -133,11 +138,11 @@ public class AppView {
         this.graphAndButtons = new HBox();
         this.theButtons = new VBox();
         this.theGraph = new VBox();
-        this.didExercise = new RadioButton();
-        this.slept8Hours = new RadioButton();
-        this.meditated = new RadioButton();
-        this.journaled = new RadioButton();
-        this.relaxed = new RadioButton();
+        this.didExercise = new RadioButton("Exercise");
+        this.slept8Hours = new RadioButton("8 hours sleep");
+        this.meditated = new RadioButton("Meditation");
+        this.journaled = new RadioButton("Journaling");
+        this.relaxed = new RadioButton("Relaxed");
 
         //add the buttons to theButtons
         this.theButtons.getChildren().add(didExercise);
@@ -147,6 +152,7 @@ public class AppView {
         this.theButtons.getChildren().add(relaxed);
 
         //add the VBoxes to the HBox
+        graphAndButtons.getChildren().add(habitTrackingLabel);
         graphAndButtons.getChildren().add(theButtons);
         graphAndButtons.getChildren().add(theGraph);
 
