@@ -21,6 +21,8 @@ package org.mental_health;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.RadioButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
@@ -48,6 +50,19 @@ public class AppView {
     private Label moodQuestion;
     private HBox moodLabels;
     private Label lblText;
+
+    /**
+     * Create the container for the checkboxes and the graph next to it.
+     */
+    private HBox graphAndButtons;
+    private VBox theButtons;
+    private VBox theGraph;
+    private RadioButton didExercise;
+    private RadioButton slept8Hours;
+    private RadioButton meditated;
+    private RadioButton journaled;
+    private RadioButton relaxed;
+
 
     /**
      * create a new AppView that instantiates the model
@@ -112,6 +127,41 @@ public class AppView {
             // add each circle to the HBox for moods
             hMoods.getChildren().add(circleMood);
         }
+
+        //TODO! - ADD LABELs
+        //instantiate the Hbox and Vboxes for the buttons and graph in the center of the app
+        this.graphAndButtons = new HBox();
+        this.theButtons = new VBox();
+        this.theGraph = new VBox();
+        this.didExercise = new RadioButton();
+        this.slept8Hours = new RadioButton();
+        this.meditated = new RadioButton();
+        this.journaled = new RadioButton();
+        this.relaxed = new RadioButton();
+
+        //add the buttons to theButtons
+        this.theButtons.getChildren().add(didExercise);
+        this.theButtons.getChildren().add(slept8Hours);
+        this.theButtons.getChildren().add(meditated);
+        this.theButtons.getChildren().add(journaled);
+        this.theButtons.getChildren().add(relaxed);
+
+        //add the VBoxes to the HBox
+        graphAndButtons.getChildren().add(theButtons);
+        graphAndButtons.getChildren().add(theGraph);
+
+        //add the HBox to the root
+        root.getChildren().add(graphAndButtons);
+
+
+
+    }
+
+    /**
+     * InitStyling Method (may or may not be used)
+     */
+    private void initStyling() {
+
     }
 
 }
