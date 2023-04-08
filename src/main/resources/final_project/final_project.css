@@ -2,7 +2,6 @@
     -fx-pref-width: 400;
     -fx-pref-height: 800;
     -fx-padding: 15px;
-
 }
 
 .hmoods-box{
@@ -11,12 +10,12 @@
     -fx-spacing: 10;
     -fx-padding: 15;
     -fx-alignment: CENTER;
-    -fx-background-color: green;
+    -fx-background-color: linear-gradient(#067D68, #50D5B7);
  }
 
 .hmoods-question-box{
     -fx-alignment: CENTER;
-    -fx-background-color: green;
+    -fx-background-color: linear-gradient(#067D68, #50D5B7);
 
 }
 
@@ -28,11 +27,20 @@
 
 .hmoods-labels-hbox{
     -fx-alignment: CENTER;
-    -fx-background-color: green;
+    -fx-background-color: linear-gradient(#067D68, #50D5B7);
     -fx-spacing: 45;
 }
 
 .mood-lbl-text{
     -fx-text-fill: white;
     -fx-font-size: 10;
+}
+
+.habit-tracker-scene {
+    -fx-pref-height: 100;
+    -fx-pref-width: 200;
+    -fx-spacing: 10;
+    -fx-padding: 15;
+    -fx-alignment: CENTER;
+    -fx-background-color: linear-gradient(#067D68, #50D5B7);
 }
