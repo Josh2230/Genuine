@@ -23,6 +23,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.RadioButton;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
@@ -55,9 +56,11 @@ public class AppView {
     /**
      * Create the container for the checkboxes and the graph next to it.
      */
-    private HBox graphAndButtons;
-    private VBox theButtons;
-    private VBox theGraph;
+    private VBox habitTrackerScene;
+    private HBox listAndPieChart;
+    private VBox habitList;
+    private VBox habitPieChart;
+    private VBox habitLists;
     private RadioButton didExercise;
     private RadioButton slept8Hours;
     private RadioButton meditated;
@@ -88,17 +91,67 @@ public class AppView {
     public void initSceneGraph(){
         this.root = new VBox();
 
+        // Initializing moodQuestionScene
+        initMoodQuestionScene();
+
+        // Initializing habitTrackerScene
+        initHabitTrackerScene();
+
+        // add the HBox to the root
+        root.getChildren().add(habitTrackerScene);
+    }
+
+    private void initHabitTrackerScene() {
+        // Parent scene for the Habit Tracker Scene
+        this.habitTrackerScene = new VBox();
+        habitTrackerScene.getStyleClass().add("habit-tracker-scene");
+
+        // Create the label for habit tracking
+        habitTrackingLabel = new Label("Today's Habit Tracker");
+        Button editButton = new Button();
+        editButton.setLabel("Edit habits");
+
+        // HBox as container for list and pie chart
+        this.listAndPieChart = new HBox();
+
+        // Two VBoxes for habit list and habit pie chart
+        this.habitList = new VBox();
+        this.habitPieChart = new VBox();
+
+        //add the VBoxes to the HBox
+        habitTrackerScene.getChildren().add(habitTrackingLabel);
+        habitTrackerScene.getChildren().add(listAndPieChart);
+        //habitTrackerScene.getChildren().add(habitPieChart);
+
+        listAndPieChart.getChildren().add(habitList);
+        listAndPieChart.getChildren().add(habitPieChart);
+
+        this.didExercise = new RadioButton("Exercise");
+        this.slept8Hours = new RadioButton("8 hours sleep");
+        this.meditated = new RadioButton("Meditation");
+        this.journaled = new RadioButton("Journaling");
+        this.relaxed = new RadioButton("Relaxed");
+
+        //add the buttons to habitList
+        this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
+
+        Circle pieChartMock = new Circle(40);
+        pieChartMock.setFill(Color.WHITE);
+        pieChartMock.setStroke(Color.GREEN);
+        pieChartMock.setStrokeWidth(15);
+        // add each circle to the HBox for moods
+        habitPieChart.getChildren().add(pieChartMock);
+
+    }
+
+    private void initMoodQuestionScene() {
         // instantiate the HBoxes for the moods and the text
         hMoods = new HBox();
         hMoodsQuestionBox = new HBox();
         moodLabels = new HBox();
 
-
         // create the question label
         moodQuestion = new Label("How are you feeling today?");
-
-        // Create the label for habit tracking
-        habitTrackingLabel = new Label("Today's Habit Tracker");
 
         // add the label and HBoxes to the CSS file
         moodQuestion.getStyleClass().add("hmoods-question");
@@ -132,35 +185,6 @@ public class AppView {
             // add each circle to the HBox for moods
             hMoods.getChildren().add(circleMood);
         }
-
-        //TODO! - ADD LABELs
-        //instantiate the Hbox and Vboxes for the buttons and graph in the center of the app
-        this.graphAndButtons = new HBox();
-        this.theButtons = new VBox();
-        this.theGraph = new VBox();
-        this.didExercise = new RadioButton("Exercise");
-        this.slept8Hours = new RadioButton("8 hours sleep");
-        this.meditated = new RadioButton("Meditation");
-        this.journaled = new RadioButton("Journaling");
-        this.relaxed = new RadioButton("Relaxed");
-
-        //add the buttons to theButtons
-        this.theButtons.getChildren().add(didExercise);
-        this.theButtons.getChildren().add(slept8Hours);
-        this.theButtons.getChildren().add(meditated);
-        this.theButtons.getChildren().add(journaled);
-        this.theButtons.getChildren().add(relaxed);
-
-        //add the VBoxes to the HBox
-        graphAndButtons.getChildren().add(habitTrackingLabel);
-        graphAndButtons.getChildren().add(theButtons);
-        graphAndButtons.getChildren().add(theGraph);
-
-        //add the HBox to the root
-        root.getChildren().add(graphAndButtons);
-
-
-
     }
 
     /**
