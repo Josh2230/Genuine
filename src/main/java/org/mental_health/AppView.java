@@ -133,6 +133,7 @@ public class AppView {
         this.graphAndButtons = new HBox();
         this.theButtons = new VBox();
         this.theGraph = new VBox();
+
         this.didExercise = new RadioButton();
         this.slept8Hours = new RadioButton();
         this.meditated = new RadioButton();
