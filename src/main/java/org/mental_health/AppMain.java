@@ -64,7 +64,7 @@ public class AppMain extends Application {
                 getClass().getResource("/final_project/final_project.css")
                         .toExternalForm());
 
-        primaryStage.setTitle("Mental Health App");
+        primaryStage.setTitle("Genuine - Mental Health App for Students");
         primaryStage.setScene(scene);
         primaryStage.sizeToScene();
         primaryStage.show();
