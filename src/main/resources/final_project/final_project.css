@@ -1,7 +1,18 @@
 .root{
-    -fx-pref-width: 400;
-    -fx-pref-height: 800;
+    -fx-pref-width: 375;
+    -fx-pref-height: 812;
     -fx-padding: 15px;
+}
+
+.mood-question-scene {
+    -fx-pref-height: 100;
+    -fx-pref-width: 200;
+    -fx-spacing: 10;
+    -fx-padding: 15;
+    -fx-alignment: CENTER;
+    -fx-background-color: linear-gradient(#067D68, #50D5B7);
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
 }
 
 .hmoods-box{
@@ -10,30 +21,35 @@
     -fx-spacing: 10;
     -fx-padding: 15;
     -fx-alignment: CENTER;
-    -fx-background-color: linear-gradient(#067D68, #50D5B7);
+
  }
 
 .hmoods-question-box{
-    -fx-alignment: CENTER;
-    -fx-background-color: linear-gradient(#067D68, #50D5B7);
-
+    -fx-alignment: top-left;
 }
 
 .hmoods-question{
     -fx-text-fill: white;
-    -fx-font-size: 16px;
+    -fx-font-family: 'Roboto';
+    -fx-font-style: normal;
+    -fx-font-weight: 400;
+    -fx-font-size: 20px;
+    line-height: 100%;
 
 }
 
 .hmoods-labels-hbox{
     -fx-alignment: CENTER;
-    -fx-background-color: linear-gradient(#067D68, #50D5B7);
     -fx-spacing: 45;
 }
 
 .mood-lbl-text{
     -fx-text-fill: white;
-    -fx-font-size: 10;
+    -fx-font-family: 'Roboto';
+    -fx-font-style: normal;
+    -fx-font-weight: 400;
+    -fx-font-size: 20px;
+    line-height: 100%;
 }
 
 .habit-tracker-scene {
@@ -42,5 +58,28 @@
     -fx-spacing: 10;
     -fx-padding: 15;
     -fx-alignment: CENTER;
-    -fx-background-color: linear-gradient(#067D68, #50D5B7);
+}
+
+.habit-tracker-title {
+    -fx-alignment: top-left;
+}
+
+.habit-tracker-label {
+    -fx-text-fill: black;
+    -fx-font-family: 'Roboto';
+    -fx-font-style: normal;
+    -fx-font-weight: 400;
+    -fx-font-size: 20px;
+    line-height: 100%;
+}
+
+.button{
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 30;
+    -fx-background-color: transparent;
+}
+
+.button:pressed {
+    -fx-background-color: gray;
 }

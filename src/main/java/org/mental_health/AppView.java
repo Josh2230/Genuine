@@ -22,7 +22,9 @@ package org.mental_health;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -32,6 +34,7 @@ import javafx.scene.shape.Circle;
 
 
 import java.awt.*;
+import java.io.File;
 
 /**
  * create the view for the mental health app
@@ -48,7 +51,7 @@ public class AppView {
     /** HBox that will store the label to ask user how they are feeling */
     private HBox hMoodsQuestionBox;
     /** label that will write how are you feeling */
-    private Label moodQuestion;
+    private Label moodQuestionLabel;
     private HBox moodLabels;
     private Label lblText;
     private Label habitTrackingLabel;
@@ -66,6 +69,7 @@ public class AppView {
     private RadioButton meditated;
     private RadioButton journaled;
     private RadioButton relaxed;
+    private VBox moodQuestionScene;
 
 
     /**
@@ -97,6 +101,9 @@ public class AppView {
         // Initializing habitTrackerScene
         initHabitTrackerScene();
 
+        // add the mood question scene to the root
+        root.getChildren().add(moodQuestionScene);
+
         // add the HBox to the root
         root.getChildren().add(habitTrackerScene);
     }
@@ -106,10 +113,17 @@ public class AppView {
         this.habitTrackerScene = new VBox();
         habitTrackerScene.getStyleClass().add("habit-tracker-scene");
 
+        HBox habitTrackerTitleBox = new HBox();
+        habitTrackerScene.getStyleClass().add("habit-tracker-title");
+
         // Create the label for habit tracking
         habitTrackingLabel = new Label("Today's Habit Tracker");
+        habitTrackingLabel.getStyleClass().add("habit-tracker-label");
+
         Button editButton = new Button();
-        editButton.setLabel("Edit habits");
+
+        // add the label to the Hbox for the label
+        habitTrackerTitleBox.getChildren().add(habitTrackingLabel);
 
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
@@ -119,7 +133,7 @@ public class AppView {
         this.habitPieChart = new VBox();
 
         //add the VBoxes to the HBox
-        habitTrackerScene.getChildren().add(habitTrackingLabel);
+        habitTrackerScene.getChildren().add(habitTrackerTitleBox);
         habitTrackerScene.getChildren().add(listAndPieChart);
         //habitTrackerScene.getChildren().add(habitPieChart);
 
@@ -141,50 +155,128 @@ public class AppView {
         pieChartMock.setStrokeWidth(15);
         // add each circle to the HBox for moods
         habitPieChart.getChildren().add(pieChartMock);
-
     }
 
     private void initMoodQuestionScene() {
+        moodQuestionScene = new VBox();
+        moodQuestionScene.getStyleClass().add("mood-question-scene");
+
         // instantiate the HBoxes for the moods and the text
         hMoods = new HBox();
         hMoodsQuestionBox = new HBox();
         moodLabels = new HBox();
 
         // create the question label
-        moodQuestion = new Label("How are you feeling today?");
+        moodQuestionLabel = new Label("How are you feeling today?");
 
         // add the label and HBoxes to the CSS file
-        moodQuestion.getStyleClass().add("hmoods-question");
+        moodQuestionLabel.getStyleClass().add("hmoods-question");
         hMoodsQuestionBox.getStyleClass().add("hmoods-question-box");
         moodLabels.getStyleClass().add("hmoods-labels-hbox");
         hMoods.getStyleClass().add("hmoods-box");
 
         // add the Hbox label and Hbox moods to the root
-        this.root.getChildren().add(hMoodsQuestionBox);
-        this.root.getChildren().add(hMoods);
-        this.root.getChildren().add(moodLabels);
+        this.moodQuestionScene.getChildren().add(hMoodsQuestionBox);
+        this.moodQuestionScene.getChildren().add(hMoods);
+        this.moodQuestionScene.getChildren().add(moodLabels);
 
         // add the label to the Hbox for the label
-        hMoodsQuestionBox.getChildren().add(moodQuestion);
+        hMoodsQuestionBox.getChildren().add(moodQuestionLabel);
+
+        /*
+        Button poor = new Button("poor");
+        Button medium = new Button("Medium");
+        Button good = new Button("Good");
+        Button excellent = new Button("Excellent");
+
+        hMoods.getChildren().add(veryPoor);*/
+
 
         // create mood labels
-        String[] moods = {"Very bad", "Poor", "Medium", "Good", "Excellent"};
+        /*String[] moods = {"Very bad", "Poor", "Medium", "Good", "Excellent"};
         for (int i = 0; i < moods.length; i++) {
             lblText = new Label(moods[i]);
             lblText.setTextFill(Color.WHITE);
             moodLabels.getChildren().add(lblText);
-        }
+        }*/
 
+        // Loading images
+        Image veryBadImg = new Image("/final_project/veryBad.png");
+        Image poorImg = new Image("/final_project/poor.png");
+        Image mediumImg = new Image("/final_project/medium.png");
+        Image goodImg = new Image("/final_project/good.png");
+        Image excellentImg = new Image("/final_project/excellent.png");
+
+        // Displaying images
+        ImageView veryBadView = new ImageView(veryBadImg);
+        ImageView poorView = new ImageView(poorImg);
+        ImageView mediumView = new ImageView(mediumImg);
+        ImageView goodView = new ImageView(goodImg);
+        ImageView excellentView = new ImageView(excellentImg);
+
+
+        veryBadView.setFitHeight(80);
+        poorView.setFitHeight(80);
+        mediumView.setFitHeight(80);
+        goodView.setFitHeight(80);
+        excellentView.setFitHeight(80);
+
+        veryBadView.setPreserveRatio(true);
+        poorView.setPreserveRatio(true);
+        mediumView.setPreserveRatio(true);
+        goodView.setPreserveRatio(true);
+        excellentView.setPreserveRatio(true);
+
+        // Setting up a button
+        Button veryBad = new Button();
+        Button poor = new Button();
+        Button medium = new Button();
+        Button good = new Button();
+        Button excellent = new Button();
+
+        // Setting the location of the button
+        //veryBad.setTranslateX(10);
+        //veryBad.setTranslateY(25);
+        //Setting the size of the button
+        veryBad.setPrefSize(56.8, 74);
+        poor.setPrefSize(56.8, 74);
+        medium.setPrefSize(56.8, 74);
+        good.setPrefSize(56.8, 74);
+        excellent.setPrefSize(56.8, 74);
+
+        // Setting the graphic to the button
+        veryBad.setGraphic(veryBadView);
+        poor.setGraphic(poorView);
+        medium.setGraphic(mediumView);
+        good.setGraphic(goodView);
+        excellent.setGraphic(excellentView);
+
+        hMoods.getChildren().addAll(veryBad, poor, medium, good, excellent);
+
+        //Creating a graphic (image)
+        /*Image img = new Image("final_project/veryBad.svg");
+        ImageView view = new ImageView(img);
+        view.setFitHeight(80);
+        view.setPreserveRatio(true);*/
+        // Creating mood buttons
+
+        //Setting the location of the button
+        /*veryPoor.setTranslateX(200);
+        veryPoor.setTranslateY(25);
+        //Setting the size of the button
+        veryPoor.setPrefSize(80, 80);
+        //Setting a graphic to the button
+        veryPoor.setGraphic(view);*/
 
         // create 5 circles each for the mood, and set the color
-        for (int i = 0; i < 5; i++) {
+        /*for (int i = 0; i < 5; i++) {
             Circle circleMood = new Circle(35);
             circleMood.setFill(Color.GREEN);
             circleMood.setStroke(Color.WHITE);
             circleMood.setStrokeWidth(2);
             // add each circle to the HBox for moods
             hMoods.getChildren().add(circleMood);
-        }
+        }*/
     }
 
     /**
