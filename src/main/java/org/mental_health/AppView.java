@@ -21,20 +21,20 @@ package org.mental_health;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.CheckBox;
+import javafx.scene.control.*;
 import javafx.scene.control.Button;
-import javafx.scene.control.RadioButton;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 
 import java.awt.*;
 import java.io.File;
+import java.util.ArrayList;
 
 /**
  * create the view for the mental health app
@@ -70,6 +70,9 @@ public class AppView {
     private RadioButton journaled;
     private RadioButton relaxed;
     private VBox moodQuestionScene;
+    private ArrayList<Button> buttonsArray;
+    private ProgressBar habitProgress;
+    private ArrayList<RadioButton> habitButtons;
 
 
     /**
@@ -111,6 +114,7 @@ public class AppView {
     private void initHabitTrackerScene() {
         // Parent scene for the Habit Tracker Scene
         this.habitTrackerScene = new VBox();
+
         habitTrackerScene.getStyleClass().add("habit-tracker-scene");
 
         HBox habitTrackerTitleBox = new HBox();
@@ -146,15 +150,26 @@ public class AppView {
         this.journaled = new RadioButton("Journaling");
         this.relaxed = new RadioButton("Relaxed");
 
+        habitButtons = new ArrayList<>();
+        habitButtons.add(this.didExercise);
+        habitButtons.add(this.slept8Hours);
+        habitButtons.add(this.meditated);
+        habitButtons.add(this.journaled);
+        habitButtons.add(this.relaxed);
+
         //add the buttons to habitList
         this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
 
-        Circle pieChartMock = new Circle(40);
-        pieChartMock.setFill(Color.WHITE);
-        pieChartMock.setStroke(Color.GREEN);
-        pieChartMock.setStrokeWidth(15);
-        // add each circle to the HBox for moods
-        habitPieChart.getChildren().add(pieChartMock);
+//        Circle pieChartMock = new Circle(40);
+//        pieChartMock.setFill(Color.WHITE);
+//        pieChartMock.setStroke(Color.GRAY);
+//        pieChartMock.setStrokeWidth(15);
+//        // add each circle to the HBox for moods
+//        habitPieChart.getChildren().add(pieChartMock);
+
+        habitProgress = new ProgressBar(0);
+        habitPieChart.getChildren().add(habitProgress);
+
     }
 
     private void initMoodQuestionScene() {
@@ -234,6 +249,13 @@ public class AppView {
         Button good = new Button();
         Button excellent = new Button();
 
+        buttonsArray = new ArrayList<>();
+        buttonsArray.add(veryBad);
+        buttonsArray.add(poor);
+        buttonsArray.add(medium);
+        buttonsArray.add(good);
+        buttonsArray.add(excellent);
+
         // Setting the location of the button
         //veryBad.setTranslateX(10);
         //veryBad.setTranslateY(25);
@@ -284,6 +306,18 @@ public class AppView {
      */
     private void initStyling() {
 
+    }
+
+    public ArrayList<Button> getButtonList(){
+        return buttonsArray;
+    }
+
+    public ProgressBar getHabitProgress(){
+        return habitProgress;
+    }
+
+    public ArrayList<RadioButton> getHabitButtons(){
+        return habitButtons;
     }
 
 }

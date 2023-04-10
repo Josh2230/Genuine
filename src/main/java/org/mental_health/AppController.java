@@ -19,12 +19,18 @@
 
 package org.mental_health;
 
+import javafx.event.ActionEvent;
+import javafx.scene.control.Button;
+import javafx.scene.control.RadioButton;
 import org.mental_health.AppModel;
 import org.mental_health.AppView;
 
 public class AppController {
     private AppModel theModel;
     private AppView theView;
+    private boolean isClicked = false;
+    private double progress = 0;
+    private double regress = 0.2;
 
     /**
      * create a new AppController that will instantiate the model and the view
@@ -34,14 +40,43 @@ public class AppController {
     public AppController(AppModel theModel, AppView theView){
         this.theModel = theModel;
         this.theView = theView;
+        initEventHandlers();
     }
 
     /**
      * handle the event handlers
      */
     private void initEventHandlers(){
+        for (Button button : theView.getButtonList()) {
+            String originalStyle = button.getStyle();
+            button.setOnAction(event -> {
+            if (isClicked) {
+                button.setStyle(originalStyle);
+                isClicked = false;
+
+            } else {
+                button.setStyle("-fx-background-color: green;");
+                isClicked = true;
+            }
+        });
+
+        for (RadioButton habitButtons : theView.getHabitButtons()){
+            habitButtons.setOnAction(event -> {
+                if (habitButtons.isSelected()){
+                    progress +=0.2;
+                }
+
+                else if (!habitButtons.isSelected()){
+                    progress -= 0.2;
+                }
+                theView.getHabitProgress().setProgress(progress);
+            });
+        }
+        }
 
     }
+
+
 
     /**
      * create bindings as necessary
@@ -50,11 +85,5 @@ public class AppController {
 
     }
 
-    /**
-     * handle the event handlers to the actual action
-     */
-    private void handleActionEvents(){
-
-    }
 
 }
