@@ -31,6 +31,7 @@ public class AppController {
     private boolean isClicked = false;
     private double progress = 0;
     private double regress = 0.2;
+    private int progresslbl = 0;
 
     /**
      * create a new AppController that will instantiate the model and the view
@@ -68,12 +69,15 @@ public class AppController {
             habitButtons.setOnAction(event -> {
                 if (habitButtons.isSelected()){
                     progress +=0.2;
+                    progresslbl += 1;
                 }
 
                 else if (!habitButtons.isSelected()){
                     progress -= 0.2;
+                    progresslbl -= 1;
                 }
                 theView.getHabitProgress().setProgress(progress);
+                theView.getProgresslbl().setText(progresslbl + "/5");
             });
         }
         }

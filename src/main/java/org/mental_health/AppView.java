@@ -53,7 +53,6 @@ public class AppView {
     /** label that will write how are you feeling */
     private Label moodQuestionLabel;
     private HBox moodLabels;
-    private Label lblText;
     private Label habitTrackingLabel;
 
     /**
@@ -63,7 +62,6 @@ public class AppView {
     private HBox listAndPieChart;
     private VBox habitList;
     private VBox habitPieChart;
-    private VBox habitLists;
     private RadioButton didExercise;
     private RadioButton slept8Hours;
     private RadioButton meditated;
@@ -73,6 +71,7 @@ public class AppView {
     private ArrayList<Button> buttonsArray;
     private ProgressBar habitProgress;
     private ArrayList<RadioButton> habitButtons;
+    private Label progresslbl;
 
 
     /**
@@ -115,8 +114,10 @@ public class AppView {
         // Parent scene for the Habit Tracker Scene
         this.habitTrackerScene = new VBox();
 
+        // add the habitTrackerscene VBox to css
         habitTrackerScene.getStyleClass().add("habit-tracker-scene");
 
+        // create the habit tracker title box
         HBox habitTrackerTitleBox = new HBox();
         habitTrackerScene.getStyleClass().add("habit-tracker-title");
 
@@ -136,20 +137,28 @@ public class AppView {
         this.habitList = new VBox();
         this.habitPieChart = new VBox();
 
-        //add the VBoxes to the HBox
+        //add the title HBox with the label to the main habit tracker scene
         habitTrackerScene.getChildren().add(habitTrackerTitleBox);
-        habitTrackerScene.getChildren().add(listAndPieChart);
-        //habitTrackerScene.getChildren().add(habitPieChart);
 
+        // add the list and pie chart hbox to the main scene
+        habitTrackerScene.getChildren().add(listAndPieChart);
+
+
+        // add the list and piechart hbox to the css file
+        listAndPieChart.getStyleClass().add("list-progress-box");
+
+        // add the habits and chart to the hbox
         listAndPieChart.getChildren().add(habitList);
         listAndPieChart.getChildren().add(habitPieChart);
 
+        // create 5 radio buttons for the habits
         this.didExercise = new RadioButton("Exercise");
         this.slept8Hours = new RadioButton("8 hours sleep");
         this.meditated = new RadioButton("Meditation");
         this.journaled = new RadioButton("Journaling");
         this.relaxed = new RadioButton("Relaxed");
 
+        // create a arraylist for habit buttons and add them
         habitButtons = new ArrayList<>();
         habitButtons.add(this.didExercise);
         habitButtons.add(this.slept8Hours);
@@ -160,16 +169,23 @@ public class AppView {
         //add the buttons to habitList
         this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
 
-//        Circle pieChartMock = new Circle(40);
-//        pieChartMock.setFill(Color.WHITE);
-//        pieChartMock.setStroke(Color.GRAY);
-//        pieChartMock.setStrokeWidth(15);
-//        // add each circle to the HBox for moods
-//        habitPieChart.getChildren().add(pieChartMock);
-
+        // create a new progress bar
         habitProgress = new ProgressBar(0);
-        habitPieChart.getChildren().add(habitProgress);
 
+        // add the progress bar to css file
+        habitProgress.getStyleClass().add("progress-bar");
+
+        // create a label for the progress bar
+        progresslbl = new Label();
+
+        // add the labels and progress bar to the habitPieChart VBox
+        habitPieChart.getChildren().add(habitProgress);
+        habitPieChart.getChildren().add(progresslbl);
+
+    }
+
+    public Label getProgresslbl(){
+        return progresslbl;
     }
 
     private void initMoodQuestionScene() {
@@ -199,23 +215,6 @@ public class AppView {
         hMoodsQuestionBox.getChildren().add(moodQuestionLabel);
 
 
-        /*
-        Button poor = new Button("poor");
-        Button medium = new Button("Medium");
-        Button good = new Button("Good");
-        Button excellent = new Button("Excellent");
-
-        hMoods.getChildren().add(veryPoor);*/
-
-
-        // create mood labels
-        /*String[] moods = {"Very bad", "Poor", "Medium", "Good", "Excellent"};
-        for (int i = 0; i < moods.length; i++) {
-            lblText = new Label(moods[i]);
-            lblText.setTextFill(Color.WHITE);
-            moodLabels.getChildren().add(lblText);
-        }*/
-
         // Loading images
         Image veryBadImg = new Image("/final_project/veryBad.png");
         Image poorImg = new Image("/final_project/poor.png");
@@ -230,26 +229,28 @@ public class AppView {
         ImageView goodView = new ImageView(goodImg);
         ImageView excellentView = new ImageView(excellentImg);
 
-
+        // set the dimensions for the images
         veryBadView.setFitHeight(80);
         poorView.setFitHeight(80);
         mediumView.setFitHeight(80);
         goodView.setFitHeight(80);
         excellentView.setFitHeight(80);
 
+        // set the ratio for the images
         veryBadView.setPreserveRatio(true);
         poorView.setPreserveRatio(true);
         mediumView.setPreserveRatio(true);
         goodView.setPreserveRatio(true);
         excellentView.setPreserveRatio(true);
 
-        // Setting up a button
+        // Setting up the buttons for the moods
         Button veryBad = new Button();
         Button poor = new Button();
         Button medium = new Button();
         Button good = new Button();
         Button excellent = new Button();
 
+        // create an arraylist for the buttons and add them
         buttonsArray = new ArrayList<>();
         buttonsArray.add(veryBad);
         buttonsArray.add(poor);
@@ -260,6 +261,7 @@ public class AppView {
         // Setting the location of the button
         //veryBad.setTranslateX(10);
         //veryBad.setTranslateY(25);
+
         //Setting the size of the button
         veryBad.setPrefSize(56.8, 74);
         poor.setPrefSize(56.8, 74);
@@ -274,9 +276,7 @@ public class AppView {
         good.setGraphic(goodView);
         excellent.setGraphic(excellentView);
 
-        //create toggle group for the buttons
-
-
+        // add the buttons to the hbox of moods
         hMoods.getChildren().addAll(veryBad, poor, medium, good, excellent);
 
         //Creating a graphic (image)
@@ -312,14 +312,26 @@ public class AppView {
 
     }
 
+    /**
+     * getter method to get access to all the buttons
+     * @return {@link #buttonsArray}
+     */
     public ArrayList<Button> getButtonList(){
         return buttonsArray;
     }
 
+    /**
+     * getter method for the progress bar
+     * @return {@link #habitProgress}
+     */
     public ProgressBar getHabitProgress(){
         return habitProgress;
     }
 
+    /**
+     * getter method for radio buttons
+     * @return {@link #habitButtons}
+     */
     public ArrayList<RadioButton> getHabitButtons(){
         return habitButtons;
     }

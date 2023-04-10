@@ -80,6 +80,18 @@
     -fx-background-color: transparent;
 }
 
-.button:pressed {
+
+
+.button:hover {
     -fx-background-color: gray;
+}
+
+.list-progress-box{
+    -fx-spacing: 200;
+}
+
+.progress-bar{
+    -fx-pref-width: 120;
+    -fx-pref-height: 50;
+    -fx-accent: #50D5B7;
 }
