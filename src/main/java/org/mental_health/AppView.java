@@ -198,6 +198,7 @@ public class AppView {
         // add the label to the Hbox for the label
         hMoodsQuestionBox.getChildren().add(moodQuestionLabel);
 
+
         /*
         Button poor = new Button("poor");
         Button medium = new Button("Medium");
@@ -272,6 +273,9 @@ public class AppView {
         medium.setGraphic(mediumView);
         good.setGraphic(goodView);
         excellent.setGraphic(excellentView);
+
+        //create toggle group for the buttons
+
 
         hMoods.getChildren().addAll(veryBad, poor, medium, good, excellent);
 

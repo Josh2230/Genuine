@@ -55,6 +55,10 @@ public class AppController {
                 isClicked = false;
 
             } else {
+                for (Button removebutton : theView.getButtonList()) {
+                    removebutton.setStyle(originalStyle);
+                    isClicked = false;
+                }
                 button.setStyle("-fx-background-color: green;");
                 isClicked = true;
             }
