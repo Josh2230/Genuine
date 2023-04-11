@@ -91,7 +91,22 @@
 }
 
 .progress-bar{
-    -fx-pref-width: 120;
-    -fx-pref-height: 50;
+    -fx-alignment: CENTER;
+    -fx-pref-width: 140;
+    -fx-pref-height: 60;
     -fx-accent: #50D5B7;
+}
+
+.habit-list{
+    -fx-spacing: 10;
+}
+
+.habit-pie-chart{
+    -fx-alignment: CENTER;
+}
+
+.progress-lbl{
+    -fx-font-size: 20;
+    -fx-font-family: "Roboto Light";
+    -fx-text-fill: #50D5B7;
 }

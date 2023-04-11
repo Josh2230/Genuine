@@ -51,18 +51,19 @@ public class AppController {
         for (Button button : theView.getButtonList()) {
             String originalStyle = button.getStyle();
             button.setOnAction(event -> {
-            if (isClicked) {
-                button.setStyle(originalStyle);
-                isClicked = false;
+//            if (isClicked) {
+                System.out.println(button.getId());
+//                button.setStyle(originalStyle);
+//                isClicked = false;
 
-            } else {
+//            } else {
                 for (Button removebutton : theView.getButtonList()) {
                     removebutton.setStyle(originalStyle);
-                    isClicked = false;
+//                    isClicked = false;
                 }
                 button.setStyle("-fx-background-color: green;");
-                isClicked = true;
-            }
+//                isClicked = true;
+//            }
         });
 
         for (RadioButton habitButtons : theView.getHabitButtons()){

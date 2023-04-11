@@ -149,7 +149,9 @@ public class AppView {
 
         // Two VBoxes for habit list and habit pie chart
         this.habitList = new VBox();
+        this.habitList.getStyleClass().add("habit-list");
         this.habitPieChart = new VBox();
+        this.habitPieChart.getStyleClass().add("habit-pie-chart");
 
         //add the title HBox with the label to the main habit tracker scene
         habitTrackerScene.getChildren().add(habitTrackerTitleBox);
@@ -191,6 +193,7 @@ public class AppView {
 
         // create a label for the progress bar
         progresslbl = new Label();
+        progresslbl.getStyleClass().add("progress-lbl");
 
         // add the labels and progress bar to the habitPieChart VBox
         habitPieChart.getChildren().add(habitProgress);
@@ -262,6 +265,13 @@ public class AppView {
         Button medium = new Button();
         Button good = new Button();
         Button excellent = new Button();
+
+        // Set up the ids for the buttons
+        veryBad.setId("veryBad");
+        poor.setId("poor");
+        medium.setId("medium");
+        good.setId("good");
+        excellent.setId("excellent");
 
         // create an arraylist for the buttons and add them
         buttonsArray = new ArrayList<>();
