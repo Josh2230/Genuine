@@ -74,7 +74,7 @@ public class AppView {
     private ProgressBar habitProgress;
     private ArrayList<RadioButton> habitButtons;
     private Label progresslbl;
-
+    private VBox navBarScene;
 
     /**
      * create a new AppView that instantiates the model
@@ -108,8 +108,11 @@ public class AppView {
         // Initializing home scene
         this.homeScene = new VBox();
 
+        // add the homeScene VBox to css
+        homeScene.getStyleClass().add("home-scene");
+
         // Initializing chatBotScene
-        this.chatBotScene = new VBox();
+        //this.chatBotScene = new VBox();
 
         // Initializing moodQuestionScene
         initMoodQuestionScene();
@@ -117,11 +120,21 @@ public class AppView {
         // Initializing habitTrackerScene
         initHabitTrackerScene();
 
+        // Initializing navBarScene
+        initNavBar();
+
         // add the mood question scene to the homeScene
         homeScene.getChildren().add(moodQuestionScene);
 
-        // add the HBox to the homeScene
+        // add the VBox to the homeScene
         homeScene.getChildren().add(habitTrackerScene);
+
+        // Add the VBox for navBar to the homeScene
+        homeScene.getChildren().add(navBarScene);
+        navBarScene.setAlignment(Pos.BASELINE_CENTER);
+
+        // Add the VBox for navBar to the chatBotScene
+        //chatBotScene.getChildren().add(navBarScene);
     }
 
     private void initHabitTrackerScene() {
@@ -133,7 +146,7 @@ public class AppView {
 
         // create the habit tracker title box
         HBox habitTrackerTitleBox = new HBox();
-        habitTrackerScene.getStyleClass().add("habit-tracker-title");
+        habitTrackerTitleBox.getStyleClass().add("habit-tracker-title");
 
         // Create the label for habit tracking
         habitTrackingLabel = new Label("Today's Habit Tracker");
@@ -158,7 +171,6 @@ public class AppView {
 
         // add the list and pie chart hbox to the main scene
         habitTrackerScene.getChildren().add(listAndPieChart);
-
 
         // add the list and piechart hbox to the css file
         listAndPieChart.getStyleClass().add("list-progress-box");
@@ -231,6 +243,15 @@ public class AppView {
         // add the label to the Hbox for the label
         hMoodsQuestionBox.getChildren().add(moodQuestionLabel);
 
+        // Calling method to create buttons for mood
+        createButtonsForMood();
+
+    }
+
+    /**
+     * Method that creates buttons with images of mood.
+     */
+    private void createButtonsForMood() {
         // Loading images
         Image veryBadImg = new Image("/final_project/veryBad.png");
         Image poorImg = new Image("/final_project/poor.png");
@@ -244,13 +265,6 @@ public class AppView {
         ImageView mediumView = new ImageView(mediumImg);
         ImageView goodView = new ImageView(goodImg);
         ImageView excellentView = new ImageView(excellentImg);
-
-        // set the dimensions for the images
-        veryBadView.setFitHeight(80);
-        poorView.setFitHeight(80);
-        mediumView.setFitHeight(80);
-        goodView.setFitHeight(80);
-        excellentView.setFitHeight(80);
 
         // set the ratio for the images
         veryBadView.setPreserveRatio(true);
@@ -297,7 +311,51 @@ public class AppView {
 
         // add the buttons to the hbox of moods
         hMoods.getChildren().addAll(veryBad, poor, medium, good, excellent);
+    }
 
+    public void initNavBar() {
+        // Parent scene for the Navigation Bar
+        this.navBarScene = new VBox();
+        // add the navBarScene VBox to css
+        navBarScene.getStyleClass().add("nav-bar-scene");
+
+        // create the HBox for chatbot button
+        HBox chatBotBox = new HBox();
+        chatBotBox.getStyleClass().add("chat-bot-box");
+
+        // create the HBox for home button
+        HBox homeBox = new HBox();
+        homeBox.getStyleClass().add("home-box");
+
+        // Adding the chatBotBox and homeBox to the parent navBarScene
+        this.navBarScene.getChildren().addAll(chatBotBox, homeBox);
+
+        Button homeButton = new Button();
+        Button chatBotButton = new Button();
+
+        // Loading images
+        Image chatBotImg = new Image("/final_project/chatBot.png");
+        Image homeImg = new Image("/final_project/home.png");
+
+        // Displaying images
+        ImageView chatBotView = new ImageView(chatBotImg);
+        ImageView homeView = new ImageView(homeImg);
+
+        // set the ratio for the images
+        chatBotView.setPreserveRatio(true);
+        homeView.setPreserveRatio(true);
+
+        //Setting the size of the button
+        chatBotButton.setPrefSize(56.8, 74);
+        homeButton.setPrefSize(56.8, 74);
+
+        // Setting the graphic to the button
+        chatBotButton.setGraphic(chatBotView);
+        homeButton.setGraphic(homeView);
+
+        // add the buttons to the hbox of chatBotBox amd homeBox
+        chatBotBox.getChildren().add(chatBotButton);
+        homeBox.getChildren().add(homeButton);
     }
 
     /**

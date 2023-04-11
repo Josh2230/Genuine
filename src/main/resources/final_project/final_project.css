@@ -1,4 +1,4 @@
-.root{
+.home-scene{
     -fx-pref-width: 375;
     -fx-pref-height: 812;
     -fx-padding: 15px;
@@ -109,4 +109,13 @@
     -fx-font-size: 20;
     -fx-font-family: "Roboto Light";
     -fx-text-fill: #50D5B7;
+}
+
+.nav-bar-scene {
+    -fx-pref-height: 20;
+    -fx-pref-width: 200;
+    -fx-spacing: 10;
+    -fx-padding: 15;
+    -fx-background-radius: 30, 0, 30, 0;
+    -fx-border-radius: 30;
 }
