@@ -43,8 +43,10 @@ public class AppView {
     /** store the model */
     private AppModel theModel;
 
-    /** create a new vBox root */
-    private VBox root;
+    /** create a new vBox homeScene */
+    private VBox homeScene;
+    /** Create a new VBox for chatBotScene */
+    private VBox chatBotScene;
 
     /** HBox that will store the mood faces*/
     private HBox hMoods;
@@ -84,18 +86,30 @@ public class AppView {
     }
 
     /**
-     * getter method that will return the root
-     * @return {@Link #root}
+     * getter method that will return the homeScene
+     * @return {@Link #homeScene}
      */
-    public VBox getRoot() {
-        return root;
+    public VBox getHomeScene() {
+        return homeScene;
+    }
+
+    /**
+     * Getter method for chatBotScene
+     * @return {@Link #chatBotScene}
+     */
+    private VBox getChatBotScene() {
+        return chatBotScene;
     }
 
     /**
      * scene graph that will create everything to be displayed
      */
     public void initSceneGraph(){
-        this.root = new VBox();
+        // Initializing home scene
+        this.homeScene = new VBox();
+
+        // Initializing chatBotScene
+        this.chatBotScene = new VBox();
 
         // Initializing moodQuestionScene
         initMoodQuestionScene();
@@ -103,11 +117,11 @@ public class AppView {
         // Initializing habitTrackerScene
         initHabitTrackerScene();
 
-        // add the mood question scene to the root
-        root.getChildren().add(moodQuestionScene);
+        // add the mood question scene to the homeScene
+        homeScene.getChildren().add(moodQuestionScene);
 
-        // add the HBox to the root
-        root.getChildren().add(habitTrackerScene);
+        // add the HBox to the homeScene
+        homeScene.getChildren().add(habitTrackerScene);
     }
 
     private void initHabitTrackerScene() {
@@ -206,14 +220,13 @@ public class AppView {
         moodLabels.getStyleClass().add("hmoods-labels-hbox");
         hMoods.getStyleClass().add("hmoods-box");
 
-        // add the Hbox label and Hbox moods to the root
+        // add the Hbox label and Hbox moods to the moodQuestionScene
         this.moodQuestionScene.getChildren().add(hMoodsQuestionBox);
         this.moodQuestionScene.getChildren().add(hMoods);
         this.moodQuestionScene.getChildren().add(moodLabels);
 
         // add the label to the Hbox for the label
         hMoodsQuestionBox.getChildren().add(moodQuestionLabel);
-
 
         // Loading images
         Image veryBadImg = new Image("/final_project/veryBad.png");
@@ -258,10 +271,6 @@ public class AppView {
         buttonsArray.add(good);
         buttonsArray.add(excellent);
 
-        // Setting the location of the button
-        //veryBad.setTranslateX(10);
-        //veryBad.setTranslateY(25);
-
         //Setting the size of the button
         veryBad.setPrefSize(56.8, 74);
         poor.setPrefSize(56.8, 74);
@@ -279,30 +288,6 @@ public class AppView {
         // add the buttons to the hbox of moods
         hMoods.getChildren().addAll(veryBad, poor, medium, good, excellent);
 
-        //Creating a graphic (image)
-        /*Image img = new Image("final_project/veryBad.svg");
-        ImageView view = new ImageView(img);
-        view.setFitHeight(80);
-        view.setPreserveRatio(true);*/
-        // Creating mood buttons
-
-        //Setting the location of the button
-        /*veryPoor.setTranslateX(200);
-        veryPoor.setTranslateY(25);
-        //Setting the size of the button
-        veryPoor.setPrefSize(80, 80);
-        //Setting a graphic to the button
-        veryPoor.setGraphic(view);*/
-
-        // create 5 circles each for the mood, and set the color
-        /*for (int i = 0; i < 5; i++) {
-            Circle circleMood = new Circle(35);
-            circleMood.setFill(Color.GREEN);
-            circleMood.setStroke(Color.WHITE);
-            circleMood.setStrokeWidth(2);
-            // add each circle to the HBox for moods
-            hMoods.getChildren().add(circleMood);
-        }*/
     }
 
     /**

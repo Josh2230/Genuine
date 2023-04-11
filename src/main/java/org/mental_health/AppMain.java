@@ -58,7 +58,7 @@ public class AppMain extends Application {
      */
     @Override
     public void start(Stage primaryStage) {
-        Scene scene = new Scene(this.theView.getRoot());
+        Scene scene = new Scene(this.theView.getHomeScene());
 
         scene.getStylesheets().add(
                 getClass().getResource("/final_project/final_project.css")
