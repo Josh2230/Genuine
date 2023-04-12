@@ -114,8 +114,11 @@
 .nav-bar-scene {
     -fx-pref-height: 20;
     -fx-pref-width: 200;
-    -fx-spacing: 10;
-    -fx-padding: 15;
     -fx-background-radius: 30, 0, 30, 0;
     -fx-border-radius: 30;
+    -fx-border-style: solid;
+}
+
+.nav-bar-box {
+    -fx-alignment: CENTER;
 }

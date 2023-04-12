@@ -82,7 +82,8 @@ public class AppView {
      */
     public AppView(AppModel theModel){
         this.theModel = theModel;
-        initSceneGraph();
+        initHomeSceneGraph();
+        initChatBotSceneGraph();
     }
 
     /**
@@ -102,17 +103,14 @@ public class AppView {
     }
 
     /**
-     * scene graph that will create everything to be displayed
+     * scene graph that will create home scene to be displayed
      */
-    public void initSceneGraph(){
+    public void initHomeSceneGraph(){
         // Initializing home scene
         this.homeScene = new VBox();
 
         // add the homeScene VBox to css
         homeScene.getStyleClass().add("home-scene");
-
-        // Initializing chatBotScene
-        //this.chatBotScene = new VBox();
 
         // Initializing moodQuestionScene
         initMoodQuestionScene();
@@ -131,10 +129,22 @@ public class AppView {
 
         // Add the VBox for navBar to the homeScene
         homeScene.getChildren().add(navBarScene);
-        navBarScene.setAlignment(Pos.BASELINE_CENTER);
+        navBarScene.setAlignment(Pos.BOTTOM_CENTER);
+    }
+
+    /**
+     * scene graph that will create chat bot scene to be displayed
+     */
+    public void initChatBotSceneGraph(){
+        // Initializing chatBotScene
+        this.chatBotScene = new VBox();
+
+        // add the homeScene VBox to css
+        homeScene.getStyleClass().add("chat-bot-scene");
 
         // Add the VBox for navBar to the chatBotScene
         //chatBotScene.getChildren().add(navBarScene);
+        //navBarScene.setAlignment(Pos.BOTTOM_CENTER);
     }
 
     private void initHabitTrackerScene() {
@@ -319,16 +329,12 @@ public class AppView {
         // add the navBarScene VBox to css
         navBarScene.getStyleClass().add("nav-bar-scene");
 
-        // create the HBox for chatbot button
-        HBox chatBotBox = new HBox();
-        chatBotBox.getStyleClass().add("chat-bot-box");
+        // create the HBox for nav bar
+        HBox navBarBox = new HBox();
+        navBarBox.getStyleClass().add("nav-bar-box");
 
-        // create the HBox for home button
-        HBox homeBox = new HBox();
-        homeBox.getStyleClass().add("home-box");
-
-        // Adding the chatBotBox and homeBox to the parent navBarScene
-        this.navBarScene.getChildren().addAll(chatBotBox, homeBox);
+        // Adding the navBarBox to the parent navBarScene
+        this.navBarScene.getChildren().add(navBarBox);
 
         Button homeButton = new Button();
         Button chatBotButton = new Button();
@@ -354,8 +360,8 @@ public class AppView {
         homeButton.setGraphic(homeView);
 
         // add the buttons to the hbox of chatBotBox amd homeBox
-        chatBotBox.getChildren().add(chatBotButton);
-        homeBox.getChildren().add(homeButton);
+        navBarBox.getChildren().add(chatBotButton);
+        navBarBox.getChildren().add(homeButton);
     }
 
     /**
