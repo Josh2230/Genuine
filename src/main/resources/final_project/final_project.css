@@ -62,6 +62,7 @@
 
 .habit-tracker-title {
     -fx-alignment: top-left;
+    -fx-spacing: 200;
 }
 
 .habit-tracker-label {
