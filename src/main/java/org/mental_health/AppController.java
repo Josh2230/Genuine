@@ -56,6 +56,8 @@ public class AppController {
             button.setOnAction(event -> {
 //            if (isClicked) {
                 System.out.println(button.getId());
+                theModel.Update_Day_Mood(button.getId());// Add Day Mood to the HashMap
+                System.out.println(theModel.map);
 //                button.setStyle(originalStyle);
 //                isClicked = false;
 

@@ -22,11 +22,18 @@ package org.mental_health;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
 
+import java.time.LocalDate;
+import java.util.HashMap;
+
 public class AppModel {
     /** simple boolean to check if box is checked */
     private SimpleBooleanProperty isChecked;
     /** simple boolean to check if box is unchecked */
     private SimpleBooleanProperty isUnchecked;
+
+    /** HashMap that stores the date and Mood of the Day*/
+    public static HashMap<LocalDate, String> map = new HashMap<>();
+
 
     /**
      * create a new app model
@@ -36,6 +43,47 @@ public class AppModel {
         this.isUnchecked = new SimpleBooleanProperty(false);
 
     }
+
+    /**
+     * When each Day Mood Button is Pressed, This method is called
+     * to store the Mood of the Day into the HashMap, it can also be used
+     * to update the existing mood
+     * @param Mood
+     */
+    public void Update_Day_Mood(String Mood){
+        // Get the current date
+        LocalDate now = LocalDate.now();
+
+        // Use the current time as the key
+        map.put(now, Mood);
+
+        // Print the value associated with the current time
+        System.out.println(map.get(now));
+
+    }
+
+    /**
+     * This Method allows you to retrieve the mood of the Day Based on the
+     * Date Provided
+     * @param date
+     * @return
+     */
+
+    public String getMoodForDate(LocalDate date) {
+        // Check if the date is in the map
+        if (map.containsKey(date)) {
+            // Return the mood value associated with the date
+            return map.get(date);
+        } else {
+            // Return a message indicating that no mood was found for the date
+            return "No mood found for " + date;
+        }
+    }
+
+
+
+
+
 
     /**
      * getter method for isChecked boolean
