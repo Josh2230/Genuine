@@ -119,4 +119,9 @@
     -fx-padding: 15;
     -fx-background-radius: 30, 0, 30, 0;
     -fx-border-radius: 30;
+    -fx-border-style: solid;
+}
+
+.nav-bar-box {
+    -fx-alignment: CENTER;
 }
