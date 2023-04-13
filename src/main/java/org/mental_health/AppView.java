@@ -75,6 +75,7 @@ public class AppView {
     private ArrayList<RadioButton> habitButtons;
     private Label progresslbl;
     private VBox navBarScene;
+    private Button editButton;
 
     /**
      * create a new AppView that instantiates the model
@@ -162,10 +163,15 @@ public class AppView {
         habitTrackingLabel = new Label("Today's Habit Tracker");
         habitTrackingLabel.getStyleClass().add("habit-tracker-label");
 
-        Button editButton = new Button();
+        editButton = new Button("Edit");
+        editButton.getStyleClass().add("edit-button");
+
 
         // add the label to the Hbox for the label
         habitTrackerTitleBox.getChildren().add(habitTrackingLabel);
+
+        // add the edit button to the HBox
+        habitTrackerTitleBox.getChildren().add(editButton);
 
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
@@ -416,4 +422,9 @@ public class AppView {
         return habitButtons;
     }
 
+    public Button getEditButton(){
+        return editButton;
+    }
+
 }
+
