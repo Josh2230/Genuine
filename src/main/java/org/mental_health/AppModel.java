@@ -23,51 +23,10 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
 
 public class AppModel {
-    /** simple boolean to check if box is checked */
-    private SimpleBooleanProperty isChecked;
-    /** simple boolean to check if box is unchecked */
-    private SimpleBooleanProperty isUnchecked;
 
     /**
      * create a new app model
      */
     public AppModel(){
-        this.isChecked = new SimpleBooleanProperty(true);
-        this.isUnchecked = new SimpleBooleanProperty(false);
-
-    }
-
-    /**
-     * getter method for isChecked boolean
-     * @return
-     */
-    public boolean isIsChecked() {
-        return isChecked.get();
-    }
-
-    /**
-     * getter method that returns the isChecked object
-     * @return {@link #isChecked}
-     */
-    public SimpleBooleanProperty isCheckedProperty() {
-        return isChecked;
-    }
-
-    /**
-     * getter method for isUnchecked boolean
-     * @return
-     */
-    public boolean isIsUnchecked() {
-        return isUnchecked.get();
-    }
-
-    /**
-     * getter method that returns the isUnchecked object
-     * @return {@link #isUnchecked}
-     */
-    public SimpleBooleanProperty isUncheckedProperty() {
-        return isUnchecked;
     }
 }
-
-// Testing

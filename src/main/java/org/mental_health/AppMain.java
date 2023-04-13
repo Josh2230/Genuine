@@ -33,6 +33,8 @@ public class AppMain extends Application {
     private AppModel theModel;
     private AppView theView;
     private AppController theController;
+    /** Instance variable for stages*/
+    private Stage stage;
 
     /**
      * The applications initialization method. Method is called immediately
@@ -58,16 +60,18 @@ public class AppMain extends Application {
      */
     @Override
     public void start(Stage primaryStage) {
-        Scene scene = new Scene(this.theView.getHomeScene());
+        stage = primaryStage;
+        Scene homeScene = new Scene(this.theView.getHomeScene());
+        Scene chatBotScene = new Scene(this.theView.getChatBotScene());
 
-        scene.getStylesheets().add(
-                getClass().getResource("/final_project/final_project.css")
-                        .toExternalForm());
+        homeScene.getStylesheets().add(getClass()
+                .getResource("/final_project/final_project.css")
+                .toExternalForm());
 
-        primaryStage.setTitle("Genuine - Mental Health App for Students");
-        primaryStage.setScene(scene);
-        primaryStage.sizeToScene();
-        primaryStage.show();
+        stage.setTitle("Genuine - Mental Health App for Students");
+        stage.setScene(homeScene);
+        stage.sizeToScene();
+        stage.show();
     }
 
     /**

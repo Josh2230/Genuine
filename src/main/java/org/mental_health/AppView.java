@@ -99,7 +99,7 @@ public class AppView {
      * Getter method for chatBotScene
      * @return {@Link #chatBotScene}
      */
-    private VBox getChatBotScene() {
+    public VBox getChatBotScene() {
         return chatBotScene;
     }
 
