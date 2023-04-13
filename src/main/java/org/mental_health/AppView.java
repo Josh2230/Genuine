@@ -336,32 +336,53 @@ public class AppView {
         // Adding the navBarBox to the parent navBarScene
         this.navBarScene.getChildren().add(navBarBox);
 
-        Button homeButton = new Button();
         Button chatBotButton = new Button();
+        Button communityButton = new Button();
+        Button homeButton = new Button();
+        Button libraryButton = new Button();
+        Button meButton = new Button();
 
         // Loading images
         Image chatBotImg = new Image("/final_project/chatBot.png");
+        Image communityImg = new Image("/final_project/community.png");
         Image homeImg = new Image("/final_project/home.png");
+        Image libraryImg = new Image("/final_project/library.png");
+        Image meImg = new Image("/final_project/me.png");
 
         // Displaying images
         ImageView chatBotView = new ImageView(chatBotImg);
+        ImageView communityView = new ImageView(communityImg);
         ImageView homeView = new ImageView(homeImg);
+        ImageView libraryView = new ImageView(libraryImg);
+        ImageView meView = new ImageView(meImg);
 
         // set the ratio for the images
         chatBotView.setPreserveRatio(true);
+        communityView.setPreserveRatio(true);
         homeView.setPreserveRatio(true);
+        libraryView.setPreserveRatio(true);
+        meView.setPreserveRatio(true);
 
         //Setting the size of the button
         chatBotButton.setPrefSize(56.8, 74);
+        communityButton.setPrefSize(56.8, 74);
         homeButton.setPrefSize(56.8, 74);
+        libraryButton.setPrefSize(56.8, 74);
+        meButton.setPrefSize(56.8, 74);
 
         // Setting the graphic to the button
         chatBotButton.setGraphic(chatBotView);
+        communityButton.setGraphic(communityView);
         homeButton.setGraphic(homeView);
+        libraryButton.setGraphic(libraryView);
+        meButton.setGraphic(meView);
 
         // add the buttons to the hbox of chatBotBox amd homeBox
         navBarBox.getChildren().add(chatBotButton);
+        navBarBox.getChildren().add(communityButton);
         navBarBox.getChildren().add(homeButton);
+        navBarBox.getChildren().add(libraryButton);
+        navBarBox.getChildren().add(meButton);
     }
 
     /**
