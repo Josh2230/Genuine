@@ -93,7 +93,7 @@
 
 .progress-bar{
     -fx-alignment: CENTER;
-    -fx-pref-width: 140;
+    -fx-pref-width: 180;
     -fx-pref-height: 60;
     -fx-accent: #50D5B7;
 }

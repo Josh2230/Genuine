@@ -22,6 +22,7 @@ package org.mental_health;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
 import org.mental_health.AppModel;
 import org.mental_health.AppView;
@@ -86,22 +87,28 @@ public class AppController {
             });
         }
 
-        theView.getEditButton().setOnAction(event -> {
-            TextInputDialog dialog = new TextInputDialog("");
-            dialog.setTitle("Edit Radio Button Text");
-            dialog.setHeaderText("Enter new text for radio buttons:");
-            for (RadioButton habitButtons : theView.getHabitButtons()) {
-                Optional<String> result = dialog.showAndWait();
-                if (result.isPresent()){
-                    result.ifPresent(newText -> {
-                        habitButtons.setText(newText);
-                    });
-                }
-                else {
-                    break;
-                }
-            }
-        });
+
+//        theView.getEditButton().setOnAction(event -> {
+//            TextInputDialog dialog = new TextInputDialog("");
+//            dialog.setTitle("Edit Radio Button Text");
+//            dialog.setHeaderText("Enter new text for radio buttons:");
+//
+//
+//            for (RadioButton habitButtons : theView.getHabitButtons()) {
+////                habitButtons.setOnMouseClicked(event1 -> {
+//                    Optional<String> result = dialog.showAndWait();
+//                    if (result.isPresent()){
+//                        result.ifPresent(newText -> {
+//                            habitButtons.setText(newText);
+//                        });
+//
+//                }
+//                else {
+//                    break;
+//                }
+////                });
+//            }
+//        });
     }
 
     /**
