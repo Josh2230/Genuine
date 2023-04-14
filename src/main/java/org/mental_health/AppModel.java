@@ -73,7 +73,6 @@ public class AppModel {
     }
 
 
-
     /**
      * create a new app model
      */
@@ -82,6 +81,11 @@ public class AppModel {
         this.isUnchecked = new SimpleBooleanProperty(false);
 
     }
+
+
+
+
+
 
     /**
      * getter method for isChecked boolean

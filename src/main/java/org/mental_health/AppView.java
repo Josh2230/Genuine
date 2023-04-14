@@ -24,8 +24,10 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -75,6 +77,12 @@ public class AppView {
     private ArrayList<RadioButton> habitButtons;
     private Label progresslbl;
     private VBox navBarScene;
+    private Button editButton;
+    private HBox habitContainer2;
+    private HBox habitContainer1;
+    private HBox habitContainer3;
+    private HBox habitContainer4;
+    private HBox habitContainer5;
 
     /**
      * create a new AppView that instantiates the model
@@ -82,7 +90,8 @@ public class AppView {
      */
     public AppView(AppModel theModel){
         this.theModel = theModel;
-        initSceneGraph();
+        initHomeSceneGraph();
+        initChatBotSceneGraph();
     }
 
     /**
@@ -102,17 +111,14 @@ public class AppView {
     }
 
     /**
-     * scene graph that will create everything to be displayed
+     * scene graph that will create home scene to be displayed
      */
-    public void initSceneGraph(){
+    public void initHomeSceneGraph(){
         // Initializing home scene
         this.homeScene = new VBox();
 
         // add the homeScene VBox to css
         homeScene.getStyleClass().add("home-scene");
-
-        // Initializing chatBotScene
-        //this.chatBotScene = new VBox();
 
         // Initializing moodQuestionScene
         initMoodQuestionScene();
@@ -131,10 +137,22 @@ public class AppView {
 
         // Add the VBox for navBar to the homeScene
         homeScene.getChildren().add(navBarScene);
-        navBarScene.setAlignment(Pos.BASELINE_CENTER);
+        navBarScene.setAlignment(Pos.BOTTOM_CENTER);
+    }
+
+    /**
+     * scene graph that will create chat bot scene to be displayed
+     */
+    public void initChatBotSceneGraph(){
+        // Initializing chatBotScene
+        this.chatBotScene = new VBox();
+
+        // add the homeScene VBox to css
+        homeScene.getStyleClass().add("chat-bot-scene");
 
         // Add the VBox for navBar to the chatBotScene
         //chatBotScene.getChildren().add(navBarScene);
+        //navBarScene.setAlignment(Pos.BOTTOM_CENTER);
     }
 
     private void initHabitTrackerScene() {
@@ -152,10 +170,15 @@ public class AppView {
         habitTrackingLabel = new Label("Today's Habit Tracker");
         habitTrackingLabel.getStyleClass().add("habit-tracker-label");
 
-        Button editButton = new Button();
+        editButton = new Button("Edit");
+        editButton.getStyleClass().add("edit-button");
+
 
         // add the label to the Hbox for the label
         habitTrackerTitleBox.getChildren().add(habitTrackingLabel);
+
+        // add the edit button to the HBox
+        habitTrackerTitleBox.getChildren().add(editButton);
 
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
@@ -175,16 +198,48 @@ public class AppView {
         // add the list and piechart hbox to the css file
         listAndPieChart.getStyleClass().add("list-progress-box");
 
+        FlowPane textFields = new FlowPane();
+
         // add the habits and chart to the hbox
         listAndPieChart.getChildren().add(habitList);
         listAndPieChart.getChildren().add(habitPieChart);
 
         // create 5 radio buttons for the habits
-        this.didExercise = new RadioButton("Exercise");
-        this.slept8Hours = new RadioButton("8 hours sleep");
-        this.meditated = new RadioButton("Meditation");
-        this.journaled = new RadioButton("Journaling");
-        this.relaxed = new RadioButton("Relaxed");
+        habitContainer1 = new HBox();
+        habitContainer1.setSpacing(10);
+        habitList.getChildren().add(habitContainer1);
+        this.didExercise = new RadioButton();
+        habitContainer1.getChildren().add(this.didExercise);
+        habitContainer1.getChildren().add(new TextField("Exercise"));
+
+        habitContainer2 = new HBox();
+        habitContainer2.setSpacing(10);
+        habitList.getChildren().add(habitContainer2);
+        this.slept8Hours = new RadioButton();
+        habitContainer2.getChildren().add(this.slept8Hours);
+        habitContainer2.getChildren().add(new TextField("Slept 8 hours"));
+
+        habitContainer3 = new HBox();
+        habitContainer3.setSpacing(10);
+        habitList.getChildren().add(habitContainer3);
+        this.meditated = new RadioButton();
+        habitContainer3.getChildren().add(this.meditated);
+        habitContainer3.getChildren().add(new TextField("Meditate"));
+
+
+        habitContainer4 = new HBox();
+        habitContainer4.setSpacing(10);
+        habitList.getChildren().add(habitContainer4);
+        this.journaled = new RadioButton();
+        habitContainer4.getChildren().add(this.journaled);
+        habitContainer4.getChildren().add(new TextField("Journaled"));
+
+        habitContainer5 = new HBox();
+        habitContainer5.setSpacing(10);
+        habitList.getChildren().add(habitContainer5);
+        this.relaxed = new RadioButton();
+        habitContainer5.getChildren().add(this.relaxed);
+        habitContainer5.getChildren().add(new TextField("Relax"));
 
         // create a arraylist for habit buttons and add them
         habitButtons = new ArrayList<>();
@@ -195,7 +250,7 @@ public class AppView {
         habitButtons.add(this.relaxed);
 
         //add the buttons to habitList
-        this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
+        //this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
 
         // create a new progress bar
         habitProgress = new ProgressBar(0);
@@ -319,43 +374,60 @@ public class AppView {
         // add the navBarScene VBox to css
         navBarScene.getStyleClass().add("nav-bar-scene");
 
-        // create the HBox for chatbot button
-        HBox chatBotBox = new HBox();
-        chatBotBox.getStyleClass().add("chat-bot-box");
+        // create the HBox for nav bar
+        HBox navBarBox = new HBox();
+        navBarBox.getStyleClass().add("nav-bar-box");
 
-        // create the HBox for home button
-        HBox homeBox = new HBox();
-        homeBox.getStyleClass().add("home-box");
+        // Adding the navBarBox to the parent navBarScene
+        this.navBarScene.getChildren().add(navBarBox);
 
-        // Adding the chatBotBox and homeBox to the parent navBarScene
-        this.navBarScene.getChildren().addAll(chatBotBox, homeBox);
-
-        Button homeButton = new Button();
         Button chatBotButton = new Button();
+        Button communityButton = new Button();
+        Button homeButton = new Button();
+        Button libraryButton = new Button();
+        Button meButton = new Button();
 
         // Loading images
         Image chatBotImg = new Image("/final_project/chatBot.png");
+        Image communityImg = new Image("/final_project/community.png");
         Image homeImg = new Image("/final_project/home.png");
+        Image libraryImg = new Image("/final_project/library.png");
+        Image meImg = new Image("/final_project/me.png");
 
         // Displaying images
         ImageView chatBotView = new ImageView(chatBotImg);
+        ImageView communityView = new ImageView(communityImg);
         ImageView homeView = new ImageView(homeImg);
+        ImageView libraryView = new ImageView(libraryImg);
+        ImageView meView = new ImageView(meImg);
 
         // set the ratio for the images
         chatBotView.setPreserveRatio(true);
+        communityView.setPreserveRatio(true);
         homeView.setPreserveRatio(true);
+        libraryView.setPreserveRatio(true);
+        meView.setPreserveRatio(true);
 
         //Setting the size of the button
         chatBotButton.setPrefSize(56.8, 74);
+        communityButton.setPrefSize(56.8, 74);
         homeButton.setPrefSize(56.8, 74);
+        libraryButton.setPrefSize(56.8, 74);
+        meButton.setPrefSize(56.8, 74);
 
         // Setting the graphic to the button
         chatBotButton.setGraphic(chatBotView);
+        communityButton.setGraphic(communityView);
         homeButton.setGraphic(homeView);
+        libraryButton.setGraphic(libraryView);
+        meButton.setGraphic(meView);
 
         // add the buttons to the hbox of chatBotBox amd homeBox
-        chatBotBox.getChildren().add(chatBotButton);
-        homeBox.getChildren().add(homeButton);
+        navBarBox.getChildren().add(chatBotButton);
+        navBarBox.getChildren().add(communityButton);
+        navBarBox.getChildren().add(homeButton);
+        navBarBox.getChildren().add(libraryButton);
+        navBarBox.getChildren().add(meButton);
     }
 
     /**
@@ -389,4 +461,9 @@ public class AppView {
         return habitButtons;
     }
 
+    public Button getEditButton(){
+        return editButton;
+    }
+
 }
+

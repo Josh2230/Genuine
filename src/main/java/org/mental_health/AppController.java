@@ -22,8 +22,12 @@ package org.mental_health;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputDialog;
 import org.mental_health.AppModel;
 import org.mental_health.AppView;
+
+import java.util.Optional;
 
 public class AppController {
     private AppModel theModel;
@@ -53,8 +57,8 @@ public class AppController {
             button.setOnAction(event -> {
 //            if (isClicked) {
                 System.out.println(button.getId());
-                   theModel.Update_Day_Mood(button.getId());// Add Day Mood to the HashMap
-               // System.out.println(theModel.map);
+                theModel.Update_Day_Mood(button.getId());// Add Day Mood to the HashMap
+                System.out.println(theModel.map);
 //                button.setStyle(originalStyle);
 //                isClicked = false;
 
@@ -66,7 +70,8 @@ public class AppController {
                 button.setStyle("-fx-background-color: green;");
 //                isClicked = true;
 //            }
-        });
+            });
+        }
 
         for (RadioButton habitButtons : theView.getHabitButtons()){
             habitButtons.setOnAction(event -> {
@@ -83,11 +88,30 @@ public class AppController {
                 theView.getProgresslbl().setText(progresslbl + "/5");
             });
         }
-        }
 
+
+//        theView.getEditButton().setOnAction(event -> {
+//            TextInputDialog dialog = new TextInputDialog("");
+//            dialog.setTitle("Edit Radio Button Text");
+//            dialog.setHeaderText("Enter new text for radio buttons:");
+//
+//
+//            for (RadioButton habitButtons : theView.getHabitButtons()) {
+////                habitButtons.setOnMouseClicked(event1 -> {
+//                    Optional<String> result = dialog.showAndWait();
+//                    if (result.isPresent()){
+//                        result.ifPresent(newText -> {
+//                            habitButtons.setText(newText);
+//                        });
+//
+//                }
+//                else {
+//                    break;
+//                }
+////                });
+//            }
+//        });
     }
-
-
 
     /**
      * create bindings as necessary
