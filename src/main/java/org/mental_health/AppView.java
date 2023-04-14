@@ -24,8 +24,10 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -76,6 +78,11 @@ public class AppView {
     private Label progresslbl;
     private VBox navBarScene;
     private Button editButton;
+    private HBox habitContainer2;
+    private HBox habitContainer1;
+    private HBox habitContainer3;
+    private HBox habitContainer4;
+    private HBox habitContainer5;
 
     /**
      * create a new AppView that instantiates the model
@@ -191,16 +198,48 @@ public class AppView {
         // add the list and piechart hbox to the css file
         listAndPieChart.getStyleClass().add("list-progress-box");
 
+        FlowPane textFields = new FlowPane();
+
         // add the habits and chart to the hbox
         listAndPieChart.getChildren().add(habitList);
         listAndPieChart.getChildren().add(habitPieChart);
 
         // create 5 radio buttons for the habits
-        this.didExercise = new RadioButton("Exercise");
-        this.slept8Hours = new RadioButton("8 hours sleep");
-        this.meditated = new RadioButton("Meditation");
-        this.journaled = new RadioButton("Journaling");
-        this.relaxed = new RadioButton("Relaxed");
+        habitContainer1 = new HBox();
+        habitContainer1.setSpacing(10);
+        habitList.getChildren().add(habitContainer1);
+        this.didExercise = new RadioButton();
+        habitContainer1.getChildren().add(this.didExercise);
+        habitContainer1.getChildren().add(new TextField("Exercise"));
+
+        habitContainer2 = new HBox();
+        habitContainer2.setSpacing(10);
+        habitList.getChildren().add(habitContainer2);
+        this.slept8Hours = new RadioButton();
+        habitContainer2.getChildren().add(this.slept8Hours);
+        habitContainer2.getChildren().add(new TextField("Slept 8 hours"));
+
+        habitContainer3 = new HBox();
+        habitContainer3.setSpacing(10);
+        habitList.getChildren().add(habitContainer3);
+        this.meditated = new RadioButton();
+        habitContainer3.getChildren().add(this.meditated);
+        habitContainer3.getChildren().add(new TextField("Meditate"));
+
+
+        habitContainer4 = new HBox();
+        habitContainer4.setSpacing(10);
+        habitList.getChildren().add(habitContainer4);
+        this.journaled = new RadioButton();
+        habitContainer4.getChildren().add(this.journaled);
+        habitContainer4.getChildren().add(new TextField("Journaled"));
+
+        habitContainer5 = new HBox();
+        habitContainer5.setSpacing(10);
+        habitList.getChildren().add(habitContainer5);
+        this.relaxed = new RadioButton();
+        habitContainer5.getChildren().add(this.relaxed);
+        habitContainer5.getChildren().add(new TextField("Relax"));
 
         // create a arraylist for habit buttons and add them
         habitButtons = new ArrayList<>();
@@ -211,7 +250,7 @@ public class AppView {
         habitButtons.add(this.relaxed);
 
         //add the buttons to habitList
-        this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
+        //this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
 
         // create a new progress bar
         habitProgress = new ProgressBar(0);
