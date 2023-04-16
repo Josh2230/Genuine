@@ -32,6 +32,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 
 
 import java.awt.*;
@@ -63,6 +70,7 @@ public class AppView {
      * Create the container for the checkboxes and the graph next to it.
      */
     private VBox habitTrackerScene;
+    private BarChart<String, Number> barChart;
     private HBox listAndPieChart;
     private VBox habitList;
     private VBox habitPieChart;
@@ -129,11 +137,20 @@ public class AppView {
         // Initializing navBarScene
         initNavBar();
 
+        // Initializing Bar Chart Scene
+        initBarChart();
+
+
         // add the mood question scene to the homeScene
         homeScene.getChildren().add(moodQuestionScene);
 
         // add the VBox to the homeScene
         homeScene.getChildren().add(habitTrackerScene);
+
+        // Add Visual Chart to HomeScene
+
+
+        homeScene.getChildren().add(barChart);
 
         // Add the VBox for navBar to the homeScene
         homeScene.getChildren().add(navBarScene);
@@ -153,6 +170,37 @@ public class AppView {
         // Add the VBox for navBar to the chatBotScene
         //chatBotScene.getChildren().add(navBarScene);
         //navBarScene.setAlignment(Pos.BOTTOM_CENTER);
+    }
+
+    private void initBarChart(){
+        // Create the x-axis and y-axis
+        CategoryAxis xAxis = new CategoryAxis();
+        NumberAxis yAxis = new NumberAxis();
+
+        // Create the bar chart and set the axis
+        barChart = new BarChart<>(xAxis, yAxis);
+
+        // Create the Demo data to be displayed in the bar chart
+        // Mood Scores are Assigned on a 0-4 Scale
+        // 0-Very Bad, 1-Poor, 2-Medium, 3-Good, 4-Excellent
+        XYChart.Series<String, Number> data = new XYChart.Series<>();
+        data.getData().add(new XYChart.Data<>("Monday", 0));
+        data.getData().add(new XYChart.Data<>("Tuesday", 1));
+        data.getData().add(new XYChart.Data<>("Wednesday", 4));
+        data.getData().add(new XYChart.Data<>("Thursday", 3));
+        data.getData().add(new XYChart.Data<>("Friday",4));
+        data.getData().add(new XYChart.Data<>("Saturday", 4));
+        data.getData().add(new XYChart.Data<>("Sunday", 2));
+
+        // Set the data to the bar chart
+        barChart.getData().add(data);
+
+        // Set width of bars to 15 pixels
+        barChart.setBarGap(15);
+        // Set the title of the bar chart
+        barChart.setTitle("Daily Mood");
+
+
     }
 
     private void initHabitTrackerScene() {
