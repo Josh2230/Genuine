@@ -12,7 +12,7 @@
  * Class: AppMain
  *
  * Description:
- * Main class for the metnal health app
+ * Main class for the mental health app for the MVC design
  * ****************************************
  */
 

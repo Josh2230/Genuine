@@ -13,7 +13,7 @@
  * Class: MentalHealthModel
  *
  * Description:
- *
+ * Model class for the mental health app for the MVC design
  * ****************************************
  */
 
@@ -34,6 +34,7 @@ public class AppModel {
     private SimpleBooleanProperty isUnchecked;
     /** HashMap that stores the date and Mood of the Day*/
     public static HashMap<LocalDate, String> map = new HashMap<>();
+
 
 
     /**
@@ -58,9 +59,8 @@ public class AppModel {
      * This Method allows you to retrieve the mood of the Day Based on the
      * Date Provided
      * @param date
-     * @return
+     * @return String representing the mood
      */
-
     public String getMoodForDate(LocalDate date) {
         // Check if the date is in the map
         if (map.containsKey(date)) {
@@ -73,7 +73,7 @@ public class AppModel {
     }
 
     /**
-     * create a new app model
+     * Constructor to create a new app model
      */
     public AppModel(){
         this.isChecked = new SimpleBooleanProperty(true);
@@ -82,12 +82,9 @@ public class AppModel {
 
 
 
-
-
-
     /**
      * getter method for isChecked boolean
-     * @return
+     * @return boolean
      */
     public boolean isIsChecked() {
         return isChecked.get();
@@ -103,7 +100,7 @@ public class AppModel {
 
     /**
      * getter method for isUnchecked boolean
-     * @return
+     * @return boolean
      */
     public boolean isIsUnchecked() {
         return isUnchecked.get();

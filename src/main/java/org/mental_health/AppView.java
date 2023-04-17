@@ -13,7 +13,7 @@
  * Class: AppView
  *
  * Description:
- *
+ * View class for the mental health app MVC design
  * ****************************************
  */
 
@@ -85,11 +85,20 @@ public class AppView {
     private Label progresslbl;
     private VBox navBarScene;
     private Button editButton;
+
+    /**
+     * Container for the different habits
+     * i.e. the buttons with the radio buttons and habits
+     */
     private HBox habitContainer2;
     private HBox habitContainer1;
     private HBox habitContainer3;
     private HBox habitContainer4;
     private HBox habitContainer5;
+
+    /**
+     * Buttons for menu at bottom of app
+     */
     private Button chatBotButton;
     private Button communityButton;
     private Button homeButton;
@@ -535,9 +544,12 @@ public class AppView {
         return habitButtons;
     }
 
+    /**
+     * Getter method for the edit button
+     * @return
+     */
     public Button getEditButton(){
         return editButton;
     }
-
 }
 
