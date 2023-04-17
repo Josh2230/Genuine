@@ -180,6 +180,9 @@ public class AppView {
         // Create the bar chart and set the axis
         barChart = new BarChart<>(xAxis, yAxis);
 
+        // add barChart to css
+        barChart.getStyleClass().add("mood-graph");
+
         // Create the Demo data to be displayed in the bar chart
         // Mood Scores are Assigned on a 0-4 Scale
         // 0-Very Bad, 1-Poor, 2-Medium, 3-Good, 4-Excellent
@@ -199,7 +202,6 @@ public class AppView {
         barChart.setBarGap(15);
         // Set the title of the bar chart
         barChart.setTitle("Daily Mood");
-
 
     }
 

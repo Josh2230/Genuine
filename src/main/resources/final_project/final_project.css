@@ -125,3 +125,7 @@
 .nav-bar-box {
     -fx-alignment: CENTER;
 }
+
+.mood-graph .chart-bar{
+    -fx-background-color: #50D5B7
+}
