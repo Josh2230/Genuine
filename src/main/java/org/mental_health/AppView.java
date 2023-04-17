@@ -70,9 +70,9 @@ public class AppView {
      */
     private VBox habitTrackerScene;
     private BarChart<String, Number> barChart;
+    private VBox habitPieChart;
     private HBox listAndPieChart;
     private VBox habitList;
-    private VBox habitPieChart;
     private RadioButton didExercise;
     private RadioButton slept8Hours;
     private RadioButton meditated;
@@ -106,29 +106,13 @@ public class AppView {
     private Button meButton;
 
     /**
-     * create a new AppView that instantiates the model
+     * Constructor to create a new AppView that instantiates the model
      * @param theModel
      */
     public AppView(AppModel theModel){
         this.theModel = theModel;
         initHomeSceneGraph();
         initChatBotSceneGraph();
-    }
-
-    /**
-     * getter method that will return the homeScene
-     * @return {@Link #homeScene}
-     */
-    public VBox getHomeScene() {
-        return homeScene;
-    }
-
-    /**
-     * Getter method for chatBotScene
-     * @return {@Link #chatBotScene}
-     */
-    public VBox getChatBotScene() {
-        return chatBotScene;
     }
 
     /**
@@ -153,7 +137,6 @@ public class AppView {
         // Initializing Bar Chart Scene
         initBarChart();
 
-
         // add the mood question scene to the homeScene
         homeScene.getChildren().add(moodQuestionScene);
 
@@ -161,8 +144,6 @@ public class AppView {
         homeScene.getChildren().add(habitTrackerScene);
 
         // Add Visual Chart to HomeScene
-
-
         homeScene.getChildren().add(barChart);
 
         // Add the VBox for navBar to the homeScene
@@ -267,6 +248,19 @@ public class AppView {
         listAndPieChart.getChildren().add(habitList);
         listAndPieChart.getChildren().add(habitPieChart);
 
+        createHabitButtons();
+
+        //add the buttons to habitList
+        //this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
+
+        createProgressBar();
+
+    }
+
+    /**
+     * Refactored code to create the Habit buttons and add them to the scene
+     */
+    private void createHabitButtons() {
         // create 5 radio buttons for the habits
         habitContainer1 = new HBox();
         habitContainer1.setSpacing(10);
@@ -311,10 +305,12 @@ public class AppView {
         habitButtons.add(this.meditated);
         habitButtons.add(this.journaled);
         habitButtons.add(this.relaxed);
+    }
 
-        //add the buttons to habitList
-        //this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
-
+    /**
+     * Refactored code to create a progress bar
+     */
+    private void createProgressBar() {
         // create a new progress bar
         habitProgress = new ProgressBar(0);
 
@@ -328,11 +324,6 @@ public class AppView {
         // add the labels and progress bar to the habitPieChart VBox
         habitPieChart.getChildren().add(habitProgress);
         habitPieChart.getChildren().add(progresslbl);
-
-    }
-
-    public Label getProgresslbl(){
-        return progresslbl;
     }
 
     private void initMoodQuestionScene() {
@@ -493,31 +484,78 @@ public class AppView {
         navBarBox.getChildren().add(meButton);
     }
 
-    public Button getChatBotButton() {
-        return chatBotButton;
-    }
 
-    public Button getCommunityButton() {
-        return communityButton;
-    }
 
-    public Button getHomeButton() {
-        return homeButton;
-    }
-
-    public Button getLibraryButton() {
-        return libraryButton;
-    }
-
-    public Button getMeButton() {
-        return meButton;
-    }
 
     /**
      * InitStyling Method (may or may not be used)
      */
     private void initStyling() {
 
+    }
+
+    /**
+     * Getter method that will return the homeScene
+     * @return {@Link #homeScene}
+     */
+    public VBox getHomeScene() {
+        return homeScene;
+    }
+
+    /**
+     * Getter method for chatBotScene
+     * @return {@Link #chatBotScene}
+     */
+    public VBox getChatBotScene() {
+        return chatBotScene;
+    }
+
+    /**
+     * Getter method to return the Progresslbl
+     * @return Label
+     */
+    public Label getProgresslbl(){
+        return progresslbl;
+    }
+
+    /**
+     * Getter method for the ChatBotButton
+     * @return Button
+     */
+    public Button getChatBotButton() {
+        return chatBotButton;
+    }
+
+    /**
+     * Getter method for the CommunityButton
+     * @return Button
+     */
+    public Button getCommunityButton() {
+        return communityButton;
+    }
+
+    /**
+     * Getter method for the HomeButton
+     * @return Button
+     */
+    public Button getHomeButton() {
+        return homeButton;
+    }
+
+    /**
+     * Getter method for the LibraryButton
+     * @return Button
+     */
+    public Button getLibraryButton() {
+        return libraryButton;
+    }
+
+    /**
+     * Getter Method for the meButton
+     * @return Button
+     */
+    public Button getMeButton() {
+        return meButton;
     }
 
     /**
@@ -537,8 +575,8 @@ public class AppView {
     }
 
     /**
-     * getter method for radio buttons
-     * @return {@link #habitButtons}
+     * getter method for radio buttons list
+     * @return {@link ArrayList<RadioButton>}
      */
     public ArrayList<RadioButton> getHabitButtons(){
         return habitButtons;
