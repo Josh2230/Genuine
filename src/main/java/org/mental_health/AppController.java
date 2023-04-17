@@ -19,15 +19,8 @@
 
 package org.mental_health;
 
-import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TextInputDialog;
-import org.mental_health.AppModel;
-import org.mental_health.AppView;
-
-import java.util.Optional;
 
 public class AppController {
     private AppModel theModel;

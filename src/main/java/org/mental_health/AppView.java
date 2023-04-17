@@ -40,7 +40,6 @@ import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 
-
 import java.awt.*;
 import java.io.File;
 import java.util.ArrayList;
@@ -91,6 +90,11 @@ public class AppView {
     private HBox habitContainer3;
     private HBox habitContainer4;
     private HBox habitContainer5;
+    private Button chatBotButton;
+    private Button communityButton;
+    private Button homeButton;
+    private Button libraryButton;
+    private Button meButton;
 
     /**
      * create a new AppView that instantiates the model
@@ -431,11 +435,11 @@ public class AppView {
         // Adding the navBarBox to the parent navBarScene
         this.navBarScene.getChildren().add(navBarBox);
 
-        Button chatBotButton = new Button();
-        Button communityButton = new Button();
-        Button homeButton = new Button();
-        Button libraryButton = new Button();
-        Button meButton = new Button();
+        chatBotButton = new Button();
+        communityButton = new Button();
+        homeButton = new Button();
+        libraryButton = new Button();
+        meButton = new Button();
 
         // Loading images
         Image chatBotImg = new Image("/final_project/chatBot.png");
@@ -478,6 +482,26 @@ public class AppView {
         navBarBox.getChildren().add(homeButton);
         navBarBox.getChildren().add(libraryButton);
         navBarBox.getChildren().add(meButton);
+    }
+
+    public Button getChatBotButton() {
+        return chatBotButton;
+    }
+
+    public Button getCommunityButton() {
+        return communityButton;
+    }
+
+    public Button getHomeButton() {
+        return homeButton;
+    }
+
+    public Button getLibraryButton() {
+        return libraryButton;
+    }
+
+    public Button getMeButton() {
+        return meButton;
     }
 
     /**
