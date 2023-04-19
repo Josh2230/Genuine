@@ -19,8 +19,15 @@
 
 package org.mental_health;
 
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+
+import java.io.*;
+import java.lang.reflect.Array;
+import java.sql.Time;
+import java.time.LocalDate;
+import java.util.*;
 
 public class AppController {
     private AppModel theModel;
@@ -29,51 +36,51 @@ public class AppController {
     private double progress = 0;
     private double regress = 0.2;
     private int progresslbl = 0;
+    private PrintWriter moodFile;
+    private ArrayList<Map<LocalDate,String>> moodHolder;
 
     /**
      * create a new AppController that will instantiate the model and the view
      * @param theModel
      * @param theView
      */
-    public AppController(AppModel theModel, AppView theView){
+    public AppController(AppModel theModel, AppView theView) throws IOException{
         this.theModel = theModel;
         this.theView = theView;
+        this.moodHolder = new ArrayList<>();
         initEventHandlers();
     }
 
     /**
      * handle the event handlers
      */
-    private void initEventHandlers(){
+    private void initEventHandlers() throws IOException {
+        FileWriter fw = new FileWriter("moodFile.txt", true);
+        moodFile = new PrintWriter(fw);
         for (Button button : theView.getButtonList()) {
             String originalStyle = button.getStyle();
             button.setOnAction(event -> {
-//            if (isClicked) {
-                System.out.println(button.getId());
                 theModel.Update_Day_Mood(button.getId());// Add Day Mood to the HashMap
-                System.out.println(theModel.map);
-//                button.setStyle(originalStyle);
-//                isClicked = false;
-
-//            } else {
+                if (this.moodHolder.size() == 0) {
+                    this.moodHolder.add(theModel.map);
+                } else {
+                    this.moodHolder.remove(0);
+                    this.moodHolder.add(theModel.map);
+                }
                 for (Button removebutton : theView.getButtonList()) {
                     removebutton.setStyle(originalStyle);
-//                    isClicked = false;
+
                 }
                 button.setStyle("-fx-background-color: green;");
-//                isClicked = true;
-//            }
             });
         }
 
-        for (RadioButton habitButtons : theView.getHabitButtons()){
+        for (RadioButton habitButtons : theView.getHabitButtons()) {
             habitButtons.setOnAction(event -> {
-                if (habitButtons.isSelected()){
-                    progress +=0.2;
+                if (habitButtons.isSelected()) {
+                    progress += 0.2;
                     progresslbl += 1;
-                }
-
-                else if (!habitButtons.isSelected()){
+                } else if (!habitButtons.isSelected()) {
                     progress -= 0.2;
                     progresslbl -= 1;
                 }
@@ -83,27 +90,33 @@ public class AppController {
         }
 
 
-//        theView.getEditButton().setOnAction(event -> {
-//            TextInputDialog dialog = new TextInputDialog("");
-//            dialog.setTitle("Edit Radio Button Text");
-//            dialog.setHeaderText("Enter new text for radio buttons:");
-//
-//
-//            for (RadioButton habitButtons : theView.getHabitButtons()) {
-////                habitButtons.setOnMouseClicked(event1 -> {
-//                    Optional<String> result = dialog.showAndWait();
-//                    if (result.isPresent()){
-//                        result.ifPresent(newText -> {
-//                            habitButtons.setText(newText);
-//                        });
-//
-//                }
-//                else {
-//                    break;
-//                }
-////                });
-//            }
-//        });
+        theView.getEditButton().setOnAction(event -> {
+            this.moodFile.println(moodHolder.get(0));
+            this.moodFile.flush();
+        });
+
+
+        // add the data from the file to the graph
+        // Mood Scores are Assigned on a 0-4 Scale
+        // 0-Very Bad, 1-Poor, 2-Medium, 3-Good, 4-Excellent
+        XYChart.Series<String, Number> data = new XYChart.Series<>();
+
+        File file = new File("moodFile.txt");
+        try {
+            Scanner scnr = new Scanner(file);
+            while (scnr.hasNextLine()){
+                String line = scnr.nextLine();
+                String[] parts = line.replace("{", "")
+                        .replace("}", "").replace("2023-","").split("=");
+                data.getData().add(new XYChart.Data<>(parts[0],Integer.parseInt(parts[1])));
+            }
+
+        }
+        catch (FileNotFoundException e){
+            e.getMessage();
+        }
+        // Set the data to the bar chart
+        theView.getBarChart().getData().add(data);
     }
 
     /**

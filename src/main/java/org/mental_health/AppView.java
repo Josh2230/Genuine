@@ -21,6 +21,7 @@ package org.mental_health;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.chart.*;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -34,15 +35,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.shape.Line;
 import javafx.stage.Stage;
-import javafx.scene.chart.BarChart;
-import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.XYChart;
 
 import java.awt.*;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * create the view for the mental health app
@@ -69,7 +69,7 @@ public class AppView {
      * Create the container for the checkboxes and the graph next to it.
      */
     private VBox habitTrackerScene;
-    private BarChart<String, Number> barChart;
+    private LineChart<String, Number> lineChart;
     private HBox listAndPieChart;
     private VBox habitList;
     private VBox habitPieChart;
@@ -154,7 +154,7 @@ public class AppView {
         // Add Visual Chart to HomeScene
 
 
-        homeScene.getChildren().add(barChart);
+        homeScene.getChildren().add(lineChart);
 
         // Add the VBox for navBar to the homeScene
         homeScene.getChildren().add(navBarScene);
@@ -181,32 +181,21 @@ public class AppView {
         CategoryAxis xAxis = new CategoryAxis();
         NumberAxis yAxis = new NumberAxis();
 
-        // Create the bar chart and set the axis
-        barChart = new BarChart<>(xAxis, yAxis);
+        // Create the Line chart and set the axis
+        lineChart = new LineChart<>(xAxis, yAxis);
 
-        // add barChart to css
-        barChart.getStyleClass().add("mood-graph");
-
-        // Create the Demo data to be displayed in the bar chart
-        // Mood Scores are Assigned on a 0-4 Scale
-        // 0-Very Bad, 1-Poor, 2-Medium, 3-Good, 4-Excellent
-        XYChart.Series<String, Number> data = new XYChart.Series<>();
-        data.getData().add(new XYChart.Data<>("Monday", 0));
-        data.getData().add(new XYChart.Data<>("Tuesday", 1));
-        data.getData().add(new XYChart.Data<>("Wednesday", 4));
-        data.getData().add(new XYChart.Data<>("Thursday", 3));
-        data.getData().add(new XYChart.Data<>("Friday",4));
-        data.getData().add(new XYChart.Data<>("Saturday", 4));
-        data.getData().add(new XYChart.Data<>("Sunday", 2));
-
-        // Set the data to the bar chart
-        barChart.getData().add(data);
+        // add lineChart to css
+        lineChart.getStyleClass().add("mood-graph");
 
         // Set width of bars to 15 pixels
-        barChart.setBarGap(15);
+        //lineChart.setBarGap(12);
         // Set the title of the bar chart
-        barChart.setTitle("Daily Mood");
+        lineChart.setTitle("Daily Mood");
 
+    }
+
+    public LineChart<String, Number> getBarChart(){
+        return lineChart;
     }
 
     private void initHabitTrackerScene() {
@@ -390,11 +379,16 @@ public class AppView {
         Button excellent = new Button();
 
         // Set up the ids for the buttons
-        veryBad.setId("veryBad");
-        poor.setId("poor");
-        medium.setId("medium");
-        good.setId("good");
-        excellent.setId("excellent");
+//        veryBad.setId("veryBad");
+//        poor.setId("poor");
+//        medium.setId("medium");
+//        good.setId("good");
+//        excellent.setId("excellent");
+        veryBad.setId("0");
+        poor.setId("1");
+        medium.setId("2");
+        good.setId("3");
+        excellent.setId("4");
 
         // create an arraylist for the buttons and add them
         buttonsArray = new ArrayList<>();
