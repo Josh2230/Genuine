@@ -126,6 +126,11 @@
     -fx-alignment: CENTER;
 }
 
-.mood-graph .chart-bar{
-    -fx-background-color: #50D5B7
+.mood-graph .chart-series-line{
+    -fx-stroke: #50D5B7
+}
+
+.mood-graph .chart-line-symbol{
+    -fx-background-color: #067D68;
+
 }

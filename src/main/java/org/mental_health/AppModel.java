@@ -26,6 +26,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
+import java.util.Map;
 
 public class AppModel {
     /** simple boolean to check if box is checked */
@@ -55,6 +56,7 @@ public class AppModel {
 
     }
 
+
     /**
      * This Method allows you to retrieve the mood of the Day Based on the
      * Date Provided
@@ -71,6 +73,7 @@ public class AppModel {
             return "No mood found for " + date;
         }
     }
+
 
     /**
      * Constructor to create a new app model
