@@ -131,6 +131,6 @@
 }
 
 .mood-graph .chart-line-symbol{
-    -fx-background-color: #067D68;
+    -fx-background-color: none;
 
 }

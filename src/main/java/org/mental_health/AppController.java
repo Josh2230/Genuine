@@ -86,6 +86,9 @@ public class AppController {
                 }
                 theView.getHabitProgress().setProgress(progress);
                 theView.getProgresslbl().setText(progresslbl + "/5");
+                if (progresslbl == 5){
+                    theView.getProgresslbl().setText("FINISHED!");
+                }
             });
         }
 
@@ -107,10 +110,9 @@ public class AppController {
             while (scnr.hasNextLine()){
                 String line = scnr.nextLine();
                 String[] parts = line.replace("{", "")
-                        .replace("}", "").replace("2023-","").split("=");
+                        .replace("}", "").replace("^\\d{4}-","").split("=");
                 data.getData().add(new XYChart.Data<>(parts[0],Integer.parseInt(parts[1])));
             }
-
         }
         catch (FileNotFoundException e){
             e.getMessage();

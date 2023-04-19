@@ -42,6 +42,7 @@ import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 /**
@@ -207,7 +208,7 @@ public class AppView {
         habitTrackingLabel = new Label("Today's Habit Tracker");
         habitTrackingLabel.getStyleClass().add("habit-tracker-label");
 
-        editButton = new Button("Edit");
+        editButton = new Button("Save");
         editButton.getStyleClass().add("edit-button");
 
 
