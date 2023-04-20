@@ -1,7 +1,63 @@
-.home-scene{
+.root-scene{
     -fx-pref-width: 375;
     -fx-pref-height: 812;
     -fx-padding: 15px;
+    -fx-background-color: white;
+}
+
+.home-scene{
+    -fx-pref-width: 375;
+    -fx-pref-height: 812;
+    -fx-background-color: white;
+}
+
+.chat-bot-scene {
+    -fx-pref-width: 375;
+    -fx-pref-height: 812;
+    -fx-background-color: linear-gradient(#067D68, #50D5B7);
+}
+
+.community-scene {
+    -fx-pref-width: 375;
+    -fx-pref-height: 812;
+    -fx-alignment: CENTER;
+
+}
+
+.community-label{
+    -fx-alignment: CENTER;
+    -fx-font-family: 'Roboto';
+    -fx-font-style: normal;
+    -fx-font-size: 30px;
+}
+
+.library-scene {
+    -fx-pref-width: 375;
+    -fx-pref-height: 812;
+    -fx-alignment: CENTER;
+
+}
+
+.library-label{
+    -fx-alignment: CENTER;
+    -fx-font-family: 'Roboto';
+    -fx-font-style: normal;
+    -fx-font-size: 30px;
+}
+
+
+.me-scene {
+    -fx-pref-width: 375;
+    -fx-pref-height: 812;
+    -fx-alignment: CENTER;
+
+}
+
+.me-label{
+    -fx-alignment: CENTER;
+    -fx-font-family: 'Roboto';
+    -fx-font-style: normal;
+    -fx-font-size: 30px;
 }
 
 .mood-question-scene {
@@ -81,8 +137,6 @@
     -fx-background-color: transparent;
 }
 
-
-
 .button:hover {
     -fx-background-color: gray;
 }
@@ -112,17 +166,18 @@
     -fx-text-fill: #50D5B7;
 }
 
-.nav-bar-scene {
-    -fx-pref-height: 20;
+.nav-bar-box {
+    -fx-alignment: CENTER;
+    -fx-border-color: black;
+    -fx-border-radius: 30px, 30px, 0px, 0px;
+    -fx-pref-height: 30;
+}
+
+.mood-graph {
+    -fx-pref-height: 250;
     -fx-pref-width: 200;
     -fx-spacing: 10;
     -fx-padding: 15;
-    -fx-background-radius: 30, 0, 30, 0;
-    -fx-border-radius: 30;
-    -fx-border-style: solid;
-}
-
-.nav-bar-box {
     -fx-alignment: CENTER;
 }
 
@@ -132,5 +187,4 @@
 
 .mood-graph .chart-line-symbol{
     -fx-background-color: #067D68;
-
 }
