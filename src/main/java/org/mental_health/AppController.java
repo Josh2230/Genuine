@@ -19,6 +19,7 @@
 
 package org.mental_health;
 
+import javafx.geometry.Pos;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
@@ -60,6 +61,7 @@ public class AppController {
         });
 
         initEventHandlers();
+        sceneChangeHandler();
     }
 
     /**
@@ -131,6 +133,29 @@ public class AppController {
         }
         // Set the data to the bar chart
         theView.getBarChart().getData().add(data);
+    }
+
+    private void sceneChangeHandler() {
+        theView.getChatBotButton().setOnAction(event -> {
+            // add the home scene to the rootScene
+            theView.getRootScene().getChildren().set(0, theView.getChatBotScene());
+        });
+
+        theView.getHomeButton().setOnAction(event -> {
+            theView.getRootScene().getChildren().set(0, theView.getHomeScene());
+        });
+
+        theView.getCommunityButton().setOnAction(event -> {
+            theView.getRootScene().getChildren().set(0, theView.getCommunityScene());
+        });
+
+        theView.getLibraryButton().setOnAction(event -> {
+            theView.getRootScene().getChildren().set(0, theView.getLibraryScene());
+        });
+
+        theView.getMeButton().setOnAction(event -> {
+            theView.getRootScene().getChildren().set(0, theView.getMeScene());
+        });
     }
 
     /**

@@ -61,15 +61,15 @@ public class AppMain extends Application {
     @Override
     public void start(Stage primaryStage) {
         stage = primaryStage;
-        Scene homeScene = new Scene(this.theView.getHomeScene());
-        Scene chatBotScene = new Scene(this.theView.getChatBotScene());
+        Scene rootScene = new Scene(this.theView.getRootScene());
+        //Scene chatBotScene = new Scene(this.theView.getChatBotScene());
 
-        homeScene.getStylesheets().add(getClass()
+        rootScene.getStylesheets().add(getClass()
                 .getResource("/final_project/final_project.css")
                 .toExternalForm());
 
         stage.setTitle("Genuine - Mental Health App for Students");
-        stage.setScene(homeScene);
+        stage.setScene(rootScene);
         stage.sizeToScene();
         stage.show();
     }

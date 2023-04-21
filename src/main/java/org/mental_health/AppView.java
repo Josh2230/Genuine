@@ -30,6 +30,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -86,6 +87,7 @@ public class AppView {
     private Label progresslbl;
     private VBox navBarScene;
     private Button editButton;
+    private VBox chatBackgroundScene;
 
     /**
      * Container for the different habits
@@ -107,6 +109,11 @@ public class AppView {
     private Button homeButton;
     private Button libraryButton;
     private Button meButton;
+    private VBox rootScene;
+    private HBox navBarBox;
+    private VBox communityScene;
+    private VBox libraryScene;
+    private VBox meScene;
 
     /**
      * Constructor to create a new AppView that instantiates the model
@@ -114,8 +121,46 @@ public class AppView {
      */
     public AppView(AppModel theModel){
         this.theModel = theModel;
+        initRootSceneGraph();
+
+        //initChatBotSceneGraph();
+    }
+
+    public void initRootSceneGraph() {
+        // Initializing root scene
+        this.rootScene = new VBox();
+
+        // add the rootScene VBox to css
+        rootScene.getStyleClass().add("root-scene");
+
         initHomeSceneGraph();
+
+        // add the home scene to the rootScene
+        rootScene.getChildren().add(homeScene);
+
         initChatBotSceneGraph();
+        initCommunitySceneGraph();
+        initLibrarySceneGraph();
+        initMeSceneGraph();
+
+        // Initializing navBarScene
+        initNavBar();
+
+        // Add the VBox for navBar to the homeScene
+        rootScene.getChildren().add(navBarBox);
+        navBarBox.setAlignment(Pos.BOTTOM_CENTER);
+    }
+
+    public VBox getCommunityScene() {
+        return communityScene;
+    }
+
+    public VBox getLibraryScene() {
+        return libraryScene;
+    }
+
+    public VBox getMeScene() {
+        return meScene;
     }
 
     /**
@@ -134,9 +179,6 @@ public class AppView {
         // Initializing habitTrackerScene
         initHabitTrackerScene();
 
-        // Initializing navBarScene
-        initNavBar();
-
         // Initializing Bar Chart Scene
         initBarChart();
 
@@ -147,13 +189,7 @@ public class AppView {
         homeScene.getChildren().add(habitTrackerScene);
 
         // Add Visual Chart to HomeScene
-
-
         homeScene.getChildren().add(lineChart);
-
-        // Add the VBox for navBar to the homeScene
-        homeScene.getChildren().add(navBarScene);
-        navBarScene.setAlignment(Pos.BOTTOM_CENTER);
     }
 
     /**
@@ -163,12 +199,56 @@ public class AppView {
         // Initializing chatBotScene
         this.chatBotScene = new VBox();
 
-        // add the homeScene VBox to css
-        homeScene.getStyleClass().add("chat-bot-scene");
+        // add the chatBotScene VBox to css
+        chatBotScene.getStyleClass().add("chat-bot-scene");
+    }
 
-        // Add the VBox for navBar to the chatBotScene
-        //chatBotScene.getChildren().add(navBarScene);
-        //navBarScene.setAlignment(Pos.BOTTOM_CENTER);
+    /**
+     * scene graph that will create community scene to be displayed
+     */
+    public void initCommunitySceneGraph() {
+        // Initializing communityScene
+        this.communityScene = new VBox();
+
+        // add the chatBotScene VBox to css
+        communityScene.getStyleClass().add("community-scene");
+
+        Label communityLabel = new Label("Development in progress...");
+        communityLabel.getStyleClass().add("community-label");
+
+        communityScene.getChildren().add(communityLabel);
+    }
+
+    /**
+     * scene graph that will create library scene to be displayed
+     */
+    public void initLibrarySceneGraph() {
+        // Initializing communityScene
+        this.libraryScene = new VBox();
+
+        // add the chatBotScene VBox to css
+        libraryScene.getStyleClass().add("library-scene");
+
+        Label libraryLabel = new Label("Development in progress...");
+        libraryLabel.getStyleClass().add("library-label");
+
+        libraryScene.getChildren().add(libraryLabel);
+    }
+
+    /**
+     * scene graph that will create me scene to be displayed
+     */
+    public void initMeSceneGraph() {
+        // Initializing communityScene
+        this.meScene = new VBox();
+
+        // add the meScene VBox to css
+        meScene.getStyleClass().add("me-scene");
+
+        Label meLabel = new Label("Development in progress...");
+        meLabel.getStyleClass().add("me-label");
+
+        meScene.getChildren().add(meLabel);
     }
 
     private void initBarChart(){
@@ -268,7 +348,7 @@ public class AppView {
         habitList.getChildren().add(habitContainer2);
         this.slept8Hours = new RadioButton();
         habitContainer2.getChildren().add(this.slept8Hours);
-        habitContainer2.getChildren().add(new TextField("Slept 8 hours"));
+        habitContainer2.getChildren().add(new TextField("Slept 7 hours"));
 
         habitContainer3 = new HBox();
         habitContainer3.setSpacing(10);
@@ -290,7 +370,7 @@ public class AppView {
         habitList.getChildren().add(habitContainer5);
         this.relaxed = new RadioButton();
         habitContainer5.getChildren().add(this.relaxed);
-        habitContainer5.getChildren().add(new TextField("Relax"));
+        habitContainer5.getChildren().add(new TextField("Say 'Thank You' 5 times"));
 
         // create a arraylist for habit buttons and add them
         habitButtons = new ArrayList<>();
@@ -424,16 +504,17 @@ public class AppView {
 
     public void initNavBar() {
         // Parent scene for the Navigation Bar
-        this.navBarScene = new VBox();
+        //this.navBarScene = new VBox();
         // add the navBarScene VBox to css
-        navBarScene.getStyleClass().add("nav-bar-scene");
+        //navBarScene.getStyleClass().add("nav-bar-scene");
 
         // create the HBox for nav bar
-        HBox navBarBox = new HBox();
+        navBarBox = new HBox();
         navBarBox.getStyleClass().add("nav-bar-box");
 
         // Adding the navBarBox to the parent navBarScene
-        this.navBarScene.getChildren().add(navBarBox);
+        //this.navBarScene.getChildren().add(navBarBox);
+
 
         chatBotButton = new Button();
         communityButton = new Button();
@@ -484,14 +565,19 @@ public class AppView {
         navBarBox.getChildren().add(meButton);
     }
 
-
-
-
     /**
      * InitStyling Method (may or may not be used)
      */
     private void initStyling() {
 
+    }
+
+    /**
+     * Getter method that will return the rootScene
+     * @return {@Link #rootScene}
+     */
+    public VBox getRootScene() {
+        return rootScene;
     }
 
     /**
@@ -508,6 +594,10 @@ public class AppView {
      */
     public VBox getChatBotScene() {
         return chatBotScene;
+    }
+
+    public VBox getNavBarScene() {
+        return navBarScene;
     }
 
     /**
