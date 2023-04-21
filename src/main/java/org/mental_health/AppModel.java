@@ -35,7 +35,7 @@ public class AppModel {
     private SimpleBooleanProperty isUnchecked;
     /** HashMap that stores the date and Mood of the Day*/
     public static HashMap<LocalDate, String> map = new HashMap<>();
-
+    private LocalDate key;
 
 
     /**
@@ -56,7 +56,6 @@ public class AppModel {
 
     }
 
-
     /**
      * This Method allows you to retrieve the mood of the Day Based on the
      * Date Provided
@@ -72,6 +71,13 @@ public class AppModel {
             // Return a message indicating that no mood was found for the date
             return "No mood found for " + date;
         }
+    }
+
+    public LocalDate getDate(){
+        for (LocalDate keys : map.keySet()){
+            key = keys;
+        }
+        return key;
     }
 
 

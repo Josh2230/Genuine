@@ -37,7 +37,9 @@ public class AppController {
     private double regress = 0.2;
     private int progresslbl = 0;
     private PrintWriter moodFile;
-    private ArrayList<Map<LocalDate,String>> moodHolder;
+    private ArrayList<String> moodHolder;
+    private HashMap<String,String> uniqueDates;
+    private Map<LocalDate, String> uniqueTree;
 
     /**
      * create a new AppController that will instantiate the model and the view
@@ -48,6 +50,15 @@ public class AppController {
         this.theModel = theModel;
         this.theView = theView;
         this.moodHolder = new ArrayList<>();
+
+        // create a new tree with a comparator
+        uniqueTree = new TreeMap<>(new Comparator<LocalDate>() {
+            @Override
+            public int compare(LocalDate date1, LocalDate date2) {
+                return date1.compareTo(date2);
+            }
+        });
+
         initEventHandlers();
     }
 
@@ -55,26 +66,24 @@ public class AppController {
      * handle the event handlers
      */
     private void initEventHandlers() throws IOException {
-        FileWriter fw = new FileWriter("moodFile.txt", true);
-        moodFile = new PrintWriter(fw);
+
         for (Button button : theView.getButtonList()) {
             String originalStyle = button.getStyle();
             button.setOnAction(event -> {
                 theModel.Update_Day_Mood(button.getId());// Add Day Mood to the HashMap
-                if (this.moodHolder.size() == 0) {
-                    this.moodHolder.add(theModel.map);
-                } else {
-                    this.moodHolder.remove(0);
-                    this.moodHolder.add(theModel.map);
-                }
-                for (Button removebutton : theView.getButtonList()) {
-                    removebutton.setStyle(originalStyle);
 
+                this.uniqueTree.put(theModel.getDate(), button.getId()); // add the date and id to the tree
+
+                for (Button removebutton : theView.getButtonList()) { // changes color of button
+                    removebutton.setStyle(originalStyle);
                 }
+                // call the method to write to the file
+                saveDataToFile();
                 button.setStyle("-fx-background-color: green;");
             });
         }
 
+        // method will edit the habit progress bar
         for (RadioButton habitButtons : theView.getHabitButtons()) {
             habitButtons.setOnAction(event -> {
                 if (habitButtons.isSelected()) {
@@ -93,11 +102,6 @@ public class AppController {
         }
 
 
-        theView.getEditButton().setOnAction(event -> {
-            this.moodFile.println(moodHolder.get(0));
-            this.moodFile.flush();
-        });
-
 
         // add the data from the file to the graph
         // Mood Scores are Assigned on a 0-4 Scale
@@ -107,11 +111,19 @@ public class AppController {
         File file = new File("moodFile.txt");
         try {
             Scanner scnr = new Scanner(file);
+            // check every line in the file
             while (scnr.hasNextLine()){
                 String line = scnr.nextLine();
-                String[] parts = line.replace("{", "")
-                        .replace("}", "").replace("^\\d{4}-","").split("=");
-                data.getData().add(new XYChart.Data<>(parts[0],Integer.parseInt(parts[1])));
+                // add each line to the arraylist
+                moodHolder.add(line);
+                // split the file strings for values to be used in the graph
+                String[] parts = line.replace("{", "").replace("}","")
+                        .replaceAll("^\\d{4}-","").split("=");
+                // make sure the length is not lower than 1
+                if (parts.length >= 2) {
+                    // add the values to the graph
+                    data.getData().add(new XYChart.Data<>(parts[0], Integer.parseInt(parts[1])));
+                }
             }
         }
         catch (FileNotFoundException e){
@@ -119,6 +131,30 @@ public class AppController {
         }
         // Set the data to the bar chart
         theView.getBarChart().getData().add(data);
+    }
+
+    /**
+     * this method will create a new file and override the current one
+     */
+    private void saveDataToFile() {
+            File file = new File("moodFile.txt");
+            try{
+                PrintWriter writer = new PrintWriter(file);
+                if (moodHolder.size() == 0)
+                {
+                    writer.println(uniqueTree);
+                }
+                else {
+                    for (String uniqueDates : moodHolder) {
+                        writer.println(uniqueDates);
+                    }
+                    writer.println(uniqueTree);
+                }
+                writer.close();
+            }
+            catch (FileNotFoundException e){
+                e.getMessage();
+            }
     }
 
     /**
