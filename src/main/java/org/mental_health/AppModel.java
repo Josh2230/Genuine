@@ -22,6 +22,7 @@ package org.mental_health;
 
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import org.mental_health.model.ChatGPT;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -123,5 +124,10 @@ public class AppModel {
         return isUnchecked;
     }
 
+
+    public void callChatGPT(String text) throws Exception {
+        ChatGPT chatBot = new ChatGPT();
+        chatBot.chatGPT(text);
+    }
 
 }
