@@ -189,3 +189,61 @@
     -fx-background-color: none;
 
 }
+
+.message-label{
+    -fx-text-fill: white;
+    -fx-pref-width:400px;
+    -fx-font-size: 15;
+    -fx-font-family: "Roboto";
+    -fx-spacing: 5;
+    -fx-padding: 10;
+}
+
+.send-button{
+    -fx-background-color: #067D68;
+    -fx-text-fill:white;
+    -fx-pref-height:35px;
+    -fx-pref-width:50px;
+    -fx-spacing: 10;
+    -fx-padding: 10;
+}
+
+.user-input{
+    -fx-pref-width:300px;
+    -fx-pref-height:50px;
+    -fx-spacing: 10;
+    -fx-padding: 10;
+}
+
+.chat-hbox {
+    -fx-background-color: #067D68;
+    -fx-pref-height: 70;
+    -fx-pref-width: 375;
+    -fx-alignment: CENTER;
+}
+
+.chat-label{
+    -fx-font-size: 17;
+    -fx-font-family: "Roboto";
+    -fx-text-fill: white;
+}
+
+.user-input-hbox{
+    -fx-pref-height: 50;
+    -fx-alignment: CENTER;
+    -fx-spacing: 10;
+    -fx-padding: 10;
+}
+
+.message-box {
+    -fx-pref-height: 600;
+    -fx-alignment: CENTER;
+}
+
+.scroll {
+    -fx-background-color: transparent;
+}
+
+.scroll .viewport {
+    -fx-background-color: transparent;
+}
