@@ -64,27 +64,44 @@ public class AppView {
     private HBox hMoodsQuestionBox;
     /** label that will write how are you feeling */
     private Label moodQuestionLabel;
+    /** HBox to store all the mood labels */
     private HBox moodLabels;
+    /** label for the title of habit tracking */
     private Label habitTrackingLabel;
 
     /**
      * Create the container for the checkboxes and the graph next to it.
      */
     private VBox habitTrackerScene;
+    /** create a line chart to save the data stored in the file */
     private LineChart<String, Number> lineChart;
+    /** Hbox to store the habit trackers and chart */
     private HBox listAndPieChart;
+    /** store the habit lists in a VBox */
     private VBox habitList;
+    /** store the chart for habits in a VBox */
     private VBox habitPieChart;
+
+    /**
+     * create 5 radio buttons that will keep track of the habits
+     */
     private RadioButton didExercise;
     private RadioButton slept8Hours;
     private RadioButton meditated;
     private RadioButton journaled;
     private RadioButton relaxed;
+
+    /** store the mood question scene in a VBox */
     private VBox moodQuestionScene;
+    /** array list will be used to get access to all the buttons */
     private ArrayList<Button> buttonsArray;
+    /** store the progress bar */
     private ProgressBar habitProgress;
+    /** array list to get access to the radio buttons */
     private ArrayList<RadioButton> habitButtons;
+    /** progress label */
     private Label progresslbl;
+
     private VBox navBarScene;
     private Button editButton;
     private VBox chatBackgroundScene;
@@ -103,12 +120,15 @@ public class AppView {
      * Buttons for menu at bottom of app
      */
 
-
     private Button chatBotButton;
     private Button communityButton;
     private Button homeButton;
     private Button libraryButton;
     private Button meButton;
+
+    /**
+     * VBoxes for the navigation bar
+     */
     private VBox rootScene;
     private HBox navBarBox;
     private VBox communityScene;
@@ -126,6 +146,9 @@ public class AppView {
         //initChatBotSceneGraph();
     }
 
+    /**
+     * create the root scene. It will be a VBox and the parent root of everything
+     */
     public void initRootSceneGraph() {
         // Initializing root scene
         this.rootScene = new VBox();
@@ -151,17 +174,6 @@ public class AppView {
         navBarBox.setAlignment(Pos.BOTTOM_CENTER);
     }
 
-    public VBox getCommunityScene() {
-        return communityScene;
-    }
-
-    public VBox getLibraryScene() {
-        return libraryScene;
-    }
-
-    public VBox getMeScene() {
-        return meScene;
-    }
 
     /**
      * scene graph that will create home scene to be displayed
@@ -251,6 +263,9 @@ public class AppView {
         meScene.getChildren().add(meLabel);
     }
 
+    /**
+     * bar chart that will read data from the txt file and plot it
+     */
     private void initBarChart(){
         // Create the x-axis and y-axis
         CategoryAxis xAxis = new CategoryAxis();
@@ -269,10 +284,10 @@ public class AppView {
 
     }
 
-    public LineChart<String, Number> getBarChart(){
-        return lineChart;
-    }
-
+    /**
+     * create the scene for the habit trackers and the progress bar
+     * Has a main VBox container with Hboxes inside
+     */
     private void initHabitTrackerScene() {
         // Parent scene for the Habit Tracker Scene
         this.habitTrackerScene = new VBox();
@@ -288,15 +303,11 @@ public class AppView {
         habitTrackingLabel = new Label("Today's Habit Tracker");
         habitTrackingLabel.getStyleClass().add("habit-tracker-label");
 
-        editButton = new Button("Save");
-        editButton.getStyleClass().add("edit-button");
-
 
         // add the label to the Hbox for the label
         habitTrackerTitleBox.getChildren().add(habitTrackingLabel);
 
         // add the edit button to the HBox
-        habitTrackerTitleBox.getChildren().add(editButton);
 
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
@@ -335,7 +346,8 @@ public class AppView {
      * Refactored code to create the Habit buttons and add them to the scene
      */
     private void createHabitButtons() {
-        // create 5 radio buttons for the habits
+
+        // create a hbox that has a text field and a radio button five times
         habitContainer1 = new HBox();
         habitContainer1.setSpacing(10);
         habitList.getChildren().add(habitContainer1);
@@ -401,6 +413,10 @@ public class AppView {
 
     }
 
+    /**
+     * Set the scene for the mood question. Add the images to the buttons
+     * and also set the id for each button
+     */
     private void initMoodQuestionScene() {
         moodQuestionScene = new VBox();
         moodQuestionScene.getStyleClass().add("mood-question-scene");
@@ -464,12 +480,7 @@ public class AppView {
         Button good = new Button();
         Button excellent = new Button();
 
-        // Set up the ids for the buttons
-//        veryBad.setId("veryBad");
-//        poor.setId("poor");
-//        medium.setId("medium");
-//        good.setId("good");
-//        excellent.setId("excellent");
+        // set the id for the buttons 0 is lowest 4 is highest
         veryBad.setId("0");
         poor.setId("1");
         medium.setId("2");
@@ -502,6 +513,9 @@ public class AppView {
         hMoods.getChildren().addAll(veryBad, poor, medium, good, excellent);
     }
 
+    /**
+     * navigation bar to switch between scenes
+     */
     public void initNavBar() {
         // Parent scene for the Navigation Bar
         //this.navBarScene = new VBox();
@@ -516,6 +530,7 @@ public class AppView {
         //this.navBarScene.getChildren().add(navBarBox);
 
 
+        // create 5 buttons for the navigation bar
         chatBotButton = new Button();
         communityButton = new Button();
         homeButton = new Button();
@@ -679,6 +694,40 @@ public class AppView {
     public Button getEditButton(){
         return editButton;
     }
+
+    /**
+     * Getter method for line chart
+     * @return
+     */
+    public LineChart<String, Number> getBarChart(){
+        return lineChart;
+    }
+
+    /**
+     * getter method that returns the community scene
+     * @return
+     */
+    public VBox getCommunityScene() {
+        return communityScene;
+    }
+
+    /**
+     * getter method that gets the library scene
+     * @return
+     */
+    public VBox getLibraryScene() {
+        return libraryScene;
+    }
+
+    /**
+     * getter method that returns the me scene
+     * @return
+     */
+    public VBox getMeScene() {
+        return meScene;
+    }
+
+
 
 }
 

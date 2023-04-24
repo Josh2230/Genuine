@@ -36,6 +36,7 @@ public class AppModel {
     private SimpleBooleanProperty isUnchecked;
     /** HashMap that stores the date and Mood of the Day*/
     public static HashMap<LocalDate, String> map = new HashMap<>();
+    /** get the key in the hashmap to access the local dates */
     private LocalDate key;
 
 
