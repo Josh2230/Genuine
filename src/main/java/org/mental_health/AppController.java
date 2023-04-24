@@ -31,15 +31,17 @@ import java.time.LocalDate;
 import java.util.*;
 
 public class AppController {
+    /** create an object of the model to use in the controller */
     private AppModel theModel;
+    /** create an object of the view to use in the controller */
     private AppView theView;
-    private boolean isClicked = false;
+    /** keep track of progress for the progress bar */
     private double progress = 0;
-    private double regress = 0.2;
+    /** keep track of the progress lbl to see if all habits are finished */
     private int progresslbl = 0;
-    private PrintWriter moodFile;
+    /** create a arraylist to store all the moods tracked on the file */
     private ArrayList<String> moodHolder;
-    private HashMap<String,String> uniqueDates;
+    /** create a tree with a comparator to sort by local date */
     private Map<LocalDate, String> uniqueTree;
 
     /**
@@ -60,7 +62,10 @@ public class AppController {
             }
         });
 
+        // handle all event handlers
         initEventHandlers();
+
+        // handle scene changing
         sceneChangeHandler();
     }
 
@@ -69,7 +74,24 @@ public class AppController {
      */
     private void initEventHandlers() throws IOException {
 
+        // keep track of the buttons
+        trackButton();
+
+        // keep track of the progress
+        habitTracker();
+
+        // plot the data from the file to the graph
+        plotMoodGraph();
+    }
+
+    /**
+     * keep track of when a button is pressed and also change the color
+     * of the button when it is pressed
+     */
+    private void trackButton() {
+        // loop through all the buttons
         for (Button button : theView.getButtonList()) {
+            // keep the original style of the button
             String originalStyle = button.getStyle();
             button.setOnAction(event -> {
                 theModel.Update_Day_Mood(button.getId());// Add Day Mood to the HashMap
@@ -84,27 +106,45 @@ public class AppController {
                 button.setStyle("-fx-background-color: green;");
             });
         }
+    }
 
+    /**
+     * edit the progress bar in the habit tracker whenever a habit is pressed. It
+     * will fill the progress bar each time a button is pressed
+     */
+    private void habitTracker() {
         // method will edit the habit progress bar
         for (RadioButton habitButtons : theView.getHabitButtons()) {
             habitButtons.setOnAction(event -> {
                 if (habitButtons.isSelected()) {
+                    // add 1/5 progress
                     progress += 0.2;
+
+                    // keep track of progress
                     progresslbl += 1;
                 } else if (!habitButtons.isSelected()) {
+                    // lower 1/5 progress
                     progress -= 0.2;
+
+                    // keep track
                     progresslbl -= 1;
                 }
+                // set the progress bar
                 theView.getHabitProgress().setProgress(progress);
+                // add a counter to the label
                 theView.getProgresslbl().setText(progresslbl + "/5");
+                // check if progress is finished
                 if (progresslbl == 5){
                     theView.getProgresslbl().setText("FINISHED!");
                 }
             });
         }
+    }
 
-
-
+    /**
+     * create a new graph and read the data from the file to plot it on a line chart
+     */
+    private void plotMoodGraph() {
         // add the data from the file to the graph
         // Mood Scores are Assigned on a 0-4 Scale
         // 0-Very Bad, 1-Poor, 2-Medium, 3-Good, 4-Excellent
@@ -135,6 +175,9 @@ public class AppController {
         theView.getBarChart().getData().add(data);
     }
 
+    /**
+     * change the scenes whenever a different button is clicked in the navigation bar
+     */
     private void sceneChangeHandler() {
         theView.getChatBotButton().setOnAction(event -> {
             // add the home scene to the rootScene
@@ -159,16 +202,22 @@ public class AppController {
     }
 
     /**
-     * this method will create a new file and override the current one
+     * this method will create a new file and override the current one to save all data between days
      */
     private void saveDataToFile() {
+            // open a new file
             File file = new File("moodFile.txt");
             try{
+                // create a new print writer
                 PrintWriter writer = new PrintWriter(file);
+
+                // check if it is the first data being tracked
                 if (moodHolder.size() == 0)
                 {
                     writer.println(uniqueTree);
                 }
+
+                // if there is multiple data saved already, get all the data
                 else {
                     for (String uniqueDates : moodHolder) {
                         writer.println(uniqueDates);
