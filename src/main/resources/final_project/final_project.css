@@ -145,19 +145,65 @@
     -fx-spacing: 200;
 }
 
+.habit1-css{
+    -fx-background-color: null;
+    -fx-border-color: null;
+    -fx-text-fill: black;
+    -fx-pref-width: 250;
+
+}
+
+.habit2-css{
+    -fx-background-color: null;
+    -fx-border-color: null;
+    -fx-text-fill: black;
+    -fx-pref-width: 250;
+
+}
+
+.habit3-css{
+    -fx-background-color: null;
+    -fx-border-color: null;
+    -fx-text-fill: black;
+    -fx-translate-y: -3;
+    -fx-pref-width: 250;
+
+}
+
+.habit4-css{
+    -fx-background-color: null;
+    -fx-border-color: null;
+    -fx-text-fill: black;
+    -fx-pref-width: 250;
+
+}
+
+.habit5-css{
+    -fx-background-color: null;
+    -fx-border-color: null;
+    -fx-text-fill: black;
+    -fx-pref-width: 250;
+}
+
 .progress-bar{
     -fx-alignment: CENTER;
-    -fx-pref-width: 180;
+    -fx-pref-width: 130;
     -fx-pref-height: 60;
     -fx-accent: #50D5B7;
 }
 
+.list-chart{
+    -fx-spacing: 10;
+}
+
 .habit-list{
     -fx-spacing: 10;
+    -fx-pref-width: 250;
 }
 
 .habit-pie-chart{
     -fx-alignment: CENTER;
+    -fx-pref-width: 200;
 }
 
 .progress-lbl{

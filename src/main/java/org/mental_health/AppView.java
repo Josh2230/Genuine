@@ -140,6 +140,11 @@ public class AppView {
     private int index;
     private Button sendButton;
     private TextField userInput;
+    private TextField habit1;
+    private TextField habit2;
+    private TextField habit3;
+    private TextField habit4;
+    private TextField habit5;
 
     /**
      * Constructor to create a new AppView that instantiates the model
@@ -262,6 +267,9 @@ public class AppView {
 
         // Event handler that reacts to sendButton
         // Takes userInput and passes it to chatGPT and display the answer on screen.
+
+        //TODO getter method for send button
+        //TODO getter method for userMessageLabel
         sendButton.setOnAction(event -> {
             Label userMessageLabel = new Label(userInput.getText());
             //userMessageLabel.setWrapText(true);
@@ -417,6 +425,7 @@ public class AppView {
 
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
+        this.listAndPieChart.getStyleClass().add("list-chart");
 
         // Two VBoxes for habit list and habit pie chart
         this.habitList = new VBox();
@@ -450,6 +459,7 @@ public class AppView {
 
     /**
      * Refactored code to create the Habit buttons and add them to the scene
+     *
      */
     private void createHabitButtons() {
 
@@ -459,21 +469,36 @@ public class AppView {
         habitList.getChildren().add(habitContainer1);
         this.didExercise = new RadioButton();
         habitContainer1.getChildren().add(this.didExercise);
-        habitContainer1.getChildren().add(new TextField("Exercise"));
+        habit1 = new TextField("Exercise");
+        habit1.getStyleClass().add("habit1-css");
+        habit1.setTranslateY(-3);
+        habit1.setTranslateX(-8);
+
+        habitContainer1.getChildren().add(habit1);
 
         habitContainer2 = new HBox();
         habitContainer2.setSpacing(10);
         habitList.getChildren().add(habitContainer2);
         this.slept8Hours = new RadioButton();
         habitContainer2.getChildren().add(this.slept8Hours);
-        habitContainer2.getChildren().add(new TextField("Slept 7 hours"));
+        habit2 = new TextField("Slept 7 hours");
+        habit2.getStyleClass().add("habit2-css");
+        habit2.setTranslateY(-3);
+        habit2.setTranslateX(-8);
+
+        habitContainer2.getChildren().add(habit2);
 
         habitContainer3 = new HBox();
         habitContainer3.setSpacing(10);
         habitList.getChildren().add(habitContainer3);
         this.meditated = new RadioButton();
         habitContainer3.getChildren().add(this.meditated);
-        habitContainer3.getChildren().add(new TextField("Meditate"));
+        habit3 = new TextField("Meditate");
+        habit3.getStyleClass().add("habit3-css");
+        habit3.setTranslateY(-3);
+        habit3.setTranslateX(-8);
+
+        habitContainer3.getChildren().add(habit3);
 
 
         habitContainer4 = new HBox();
@@ -481,14 +506,24 @@ public class AppView {
         habitList.getChildren().add(habitContainer4);
         this.journaled = new RadioButton();
         habitContainer4.getChildren().add(this.journaled);
-        habitContainer4.getChildren().add(new TextField("Journaled"));
+        habit4 = new TextField("Journaled");
+        habit4.getStyleClass().add("habit4-css");
+        habit4.setTranslateY(-3);
+        habit4.setTranslateX(-8);
+
+        habitContainer4.getChildren().add(habit4);
 
         habitContainer5 = new HBox();
         habitContainer5.setSpacing(10);
         habitList.getChildren().add(habitContainer5);
         this.relaxed = new RadioButton();
         habitContainer5.getChildren().add(this.relaxed);
-        habitContainer5.getChildren().add(new TextField("Say 'Thank You' 5 times"));
+        habit5 = new TextField("Say 'Thank You' 5 times");
+        habit5.getStyleClass().add("habit5-css");
+        habit5.setTranslateY(-3);
+        habit5.setTranslateX(-8);
+
+        habitContainer5.getChildren().add(habit5);
 
         // create a arraylist for habit buttons and add them
         habitButtons = new ArrayList<>();
