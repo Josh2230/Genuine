@@ -45,7 +45,6 @@ public class AppMain extends Application {
     public void init() throws Exception {
         super.init();
         this.theModel = new AppModel();
-        //theModel.callChatGPT("What are mental health services students can use?");
         this.theView = new AppView(theModel);
         this.theController = new AppController(theModel, theView);
     }

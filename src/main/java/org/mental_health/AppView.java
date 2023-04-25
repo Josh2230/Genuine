@@ -25,6 +25,7 @@ import javafx.scene.chart.*;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -37,6 +38,7 @@ import javafx.scene.shape.Circle;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.shape.Line;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.awt.*;
@@ -134,6 +136,10 @@ public class AppView {
     private VBox communityScene;
     private VBox libraryScene;
     private VBox meScene;
+    private ArrayList<Label> messages;
+    private int index;
+    private Button sendButton;
+    private TextField userInput;
 
     /**
      * Constructor to create a new AppView that instantiates the model
@@ -210,9 +216,109 @@ public class AppView {
     public void initChatBotSceneGraph(){
         // Initializing chatBotScene
         this.chatBotScene = new VBox();
-
         // add the chatBotScene VBox to css
         chatBotScene.getStyleClass().add("chat-bot-scene");
+
+        // HBox for the title
+        HBox chatHBox = new HBox();
+        chatHBox.getStyleClass().add("chat-hbox");
+
+        // create the AI CHAT title label
+        Label chatLabel = new Label("AI CHAT");
+        chatLabel.getStyleClass().add("chat-label");
+
+        // Add AI CHAT label to the chatHBox
+        chatHBox.getChildren().add(chatLabel);
+        chatBotScene.getChildren().add(chatHBox);
+
+        VBox messageBox = new VBox();
+        messageBox.setPadding(new Insets(10, 10, 10, 10));
+        messageBox.prefWidthProperty().bind(chatBotScene.widthProperty().multiply(0.95));
+        messageBox.getStyleClass().add("message-box");
+
+        // Setting up the scroll pane to put message box as a child
+        ScrollPane scroll = new ScrollPane();
+        scroll.getStyleClass().add("scroll");
+        scroll.setContent(messageBox);
+
+        chatBotScene.getChildren().add(scroll);
+
+        //HBox for the user input and send button
+        HBox userInputHBox = new HBox();
+        userInputHBox.getStyleClass().add("user-input-hbox");
+        userInputHBox.setAlignment(Pos.BOTTOM_CENTER);
+
+        // TextField
+        userInput = new TextField();
+        userInput.getStyleClass().add("user-input");
+        // Send button
+        sendButton = new Button("Send");
+        sendButton.getStyleClass().add("send-button");
+
+        // Add userInout TextField and send Button to the userInputHBox
+        userInputHBox.getChildren().addAll(userInput, sendButton);
+
+        chatBotScene.getChildren().add(userInputHBox);
+
+        // Event handler that reacts to sendButton
+        // Takes userInput and passes it to chatGPT and display the answer on screen.
+        sendButton.setOnAction(event -> {
+            Label userMessageLabel = new Label(userInput.getText());
+            //userMessageLabel.setWrapText(true);
+            //userMessageLabel.setMaxWidth(200);
+            userMessageLabel.getStyleClass().add("user-message-label");
+
+            // Aligning the message
+            HBox userMessage = new HBox();
+            userMessage.getChildren().add(userMessageLabel);
+            userMessage.setAlignment(Pos.BOTTOM_RIGHT);
+
+            // Adding the HBox of message into messageBox container
+            messageBox.getChildren().add(userMessage);
+            messageBox.setSpacing(10);
+
+            try {
+                // Call ChatGPT and give userInput as its parameter
+                String chatGPTOutput = theModel.callChatGPT(userInput.getText());
+
+                // Encapsulate the output of ChatGPT into label and add CSS
+                Label chatGPTMessageLabel = new Label(chatGPTOutput);
+                //chatGPTMessageLabel.setWrapText(true);
+                //chatGPTMessageLabel.setMaxWidth(200);
+                chatGPTMessageLabel.getStyleClass().add("chatgpt-message-label");
+
+                // Aligning the message
+                HBox chatGPTMessage = new HBox();
+                chatGPTMessage.getChildren().add(chatGPTMessageLabel);
+                chatGPTMessage.setAlignment(Pos.BOTTOM_LEFT);
+
+                // Adding the HBox of message into messageBox container
+                messageBox.getChildren().add(chatGPTMessageLabel);
+                messageBox.setSpacing(10);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        /*// ArrayList that stores all the messages
+        messages = new ArrayList<>();
+
+        // Index of arrayList to identify whether the message is by user or the AI
+        index = 0;
+
+        // Event handler to add texts into arrayList
+        sendButton.setOnAction(event -> {
+            Label messageLabel = new Label("I'm a message");
+            messageLabel.getStyleClass().add("message-label");
+            messages.add(messageLabel);
+            if(index %2==0){
+                messages.get(index).setAlignment(Pos.CENTER_LEFT);
+            }else{
+                messages.get(index).setAlignment(Pos.CENTER_RIGHT);
+            }
+            messageBox.getChildren().add(messages.get(index));
+            index++;
+        });*/
     }
 
     /**
