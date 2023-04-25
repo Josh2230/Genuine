@@ -220,6 +220,8 @@ public class AppView {
         chatBotScene.getChildren().add(chatHBox);
 
         VBox messageBox = new VBox();
+        messageBox.setPadding(new Insets(10, 10, 10, 10));
+        messageBox.prefWidthProperty().bind(chatBotScene.widthProperty().multiply(0.95));
         messageBox.getStyleClass().add("message-box");
 
         // Setting up the scroll pane to put message box as a child
@@ -246,15 +248,47 @@ public class AppView {
 
         chatBotScene.getChildren().add(userInputHBox);
 
-        Text userOutput = new Text();
-        chatBotScene.getChildren().add(userOutput);
+        // Event handler that reacts to sendButton
+        // Takes userInput and passes it to chatGPT and display the answer on screen.
+        sendButton.setOnAction(event -> {
+            Label userMessageLabel = new Label(userInput.getText());
+            //userMessageLabel.setWrapText(true);
+            //userMessageLabel.setMaxWidth(200);
+            userMessageLabel.getStyleClass().add("user-message-label");
 
-        /*sendButton.setOnAction(event -> {
-            //messageBox.getChildren().add(messages.get(index));
-            userOutput.setText(userInput.getText());
-        });*/
+            // Aligning the message
+            HBox userMessage = new HBox();
+            userMessage.getChildren().add(userMessageLabel);
+            userMessage.setAlignment(Pos.BOTTOM_RIGHT);
 
-        // ArrayList that stores all the messages
+            // Adding the HBox of message into messageBox container
+            messageBox.getChildren().add(userMessage);
+            messageBox.setSpacing(10);
+
+            try {
+                // Call ChatGPT and give userInput as its parameter
+                String chatGPTOutput = theModel.callChatGPT(userInput.getText());
+
+                // Encapsulate the output of ChatGPT into label and add CSS
+                Label chatGPTMessageLabel = new Label(chatGPTOutput);
+                //chatGPTMessageLabel.setWrapText(true);
+                //chatGPTMessageLabel.setMaxWidth(200);
+                chatGPTMessageLabel.getStyleClass().add("chatgpt-message-label");
+
+                // Aligning the message
+                HBox chatGPTMessage = new HBox();
+                chatGPTMessage.getChildren().add(chatGPTMessageLabel);
+                chatGPTMessage.setAlignment(Pos.BOTTOM_LEFT);
+
+                // Adding the HBox of message into messageBox container
+                messageBox.getChildren().add(chatGPTMessageLabel);
+                messageBox.setSpacing(10);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        /*// ArrayList that stores all the messages
         messages = new ArrayList<>();
 
         // Index of arrayList to identify whether the message is by user or the AI
@@ -272,7 +306,7 @@ public class AppView {
             }
             messageBox.getChildren().add(messages.get(index));
             index++;
-        });
+        });*/
     }
 
     /**

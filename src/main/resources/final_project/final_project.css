@@ -190,13 +190,26 @@
 
 }
 
-.message-label{
+.user-message-label{
     -fx-text-fill: white;
-    -fx-pref-width:400px;
+    -fx-width: auto;
     -fx-font-size: 15;
     -fx-font-family: "Roboto";
     -fx-spacing: 5;
     -fx-padding: 10;
+    -fx-background-color: #067D68;
+    -fx-background-radius: 30px, 30px, 2px, 30px;
+}
+
+.chatgpt-message-label{
+    -fx-text-fill: black;
+    -fx-width: auto;
+    -fx-font-size: 15;
+    -fx-font-family: "Roboto";
+    -fx-spacing: 5;
+    -fx-padding: 10;
+    -fx-background-color: white;
+    -fx-background-radius: 30px 30px 30px 2px;
 }
 
 .send-button{
@@ -237,7 +250,6 @@
 
 .message-box {
     -fx-pref-height: 600;
-    -fx-alignment: CENTER;
 }
 
 .scroll {

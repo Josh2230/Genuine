@@ -125,9 +125,9 @@ public class AppModel {
     }
 
 
-    public void callChatGPT(String text) throws Exception {
+    public String callChatGPT(String text) throws Exception {
         ChatGPT chatBot = new ChatGPT();
-        chatBot.chatGPT(text);
+        return chatBot.chatGPT(text);
     }
 
 }
