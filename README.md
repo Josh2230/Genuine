@@ -7,6 +7,11 @@ Instructor: Brian King
 Semester: Spring semester
 
 ## Team Information
+
+#### Team Name:
+
+Scrungle
+
 #### Team Memebers:
 Joshua Lee - Scrum Master
 
@@ -25,8 +30,15 @@ Yuki Yao is a sophmore computer science major
 
 Ahmad is a junior computer engineering major
 
-## Project Information
-mental health app
+## Project Summary
 
-## How to run it
-*IMPORTANT -Update this with information about how to build and run your project!
+## Package Structure
+
+The project is structured using the MVC deisgn pattern.
+The main method
+
+## 3rd Party Libraries
+
+JavaFX --- //TODO
+
+## Video Presentation URL
