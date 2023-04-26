@@ -591,6 +591,7 @@ public class AppView {
 
     /**
      * Method that creates buttons with images of mood.
+     * Due to limitations for styling, this had to all be done here
      */
     private void createButtonsForMood() {
         // Loading images
@@ -752,13 +753,17 @@ public class AppView {
         return chatBotScene;
     }
 
+    /**
+     * Getter method for the NavBarScene
+     * @return VBox of the NavBarScene
+     */
     public VBox getNavBarScene() {
         return navBarScene;
     }
 
     /**
      * Getter method to return the Progresslbl
-     * @return Label
+     * @return Label of Progresslbl
      */
     public Label getProgresslbl(){
         return progresslbl;
@@ -766,7 +771,7 @@ public class AppView {
 
     /**
      * Getter method for the ChatBotButton
-     * @return Button
+     * @return Button of ChatBotButton
      */
     public Button getChatBotButton() {
         return chatBotButton;
@@ -774,7 +779,7 @@ public class AppView {
 
     /**
      * Getter method for the CommunityButton
-     * @return Button
+     * @return Button for CommunityButton
      */
     public Button getCommunityButton() {
         return communityButton;
@@ -782,7 +787,7 @@ public class AppView {
 
     /**
      * Getter method for the HomeButton
-     * @return Button
+     * @return Button for HomeButton
      */
     public Button getHomeButton() {
         return homeButton;
@@ -790,7 +795,7 @@ public class AppView {
 
     /**
      * Getter method for the LibraryButton
-     * @return Button
+     * @return Button for the LibraryButton
      */
     public Button getLibraryButton() {
         return libraryButton;
@@ -798,7 +803,7 @@ public class AppView {
 
     /**
      * Getter Method for the meButton
-     * @return Button
+     * @return Button for the MeButton
      */
     public Button getMeButton() {
         return meButton;
@@ -830,15 +835,15 @@ public class AppView {
 
     /**
      * Getter method for the edit button
-     * @return
+     * @return Button EditButton
      */
     public Button getEditButton(){
         return editButton;
     }
 
     /**
-     * Getter method for line chart
-     * @return
+     * Getter method for bar chart
+     * @return LineChart representing barChart
      */
     public LineChart<String, Number> getBarChart(){
         return lineChart;
@@ -846,7 +851,7 @@ public class AppView {
 
     /**
      * getter method that returns the community scene
-     * @return
+     * @return VBoc of communityScene
      */
     public VBox getCommunityScene() {
         return communityScene;
@@ -854,7 +859,7 @@ public class AppView {
 
     /**
      * getter method that gets the library scene
-     * @return
+     * @return VBox of the LibraryScene
      */
     public VBox getLibraryScene() {
         return libraryScene;
@@ -862,7 +867,7 @@ public class AppView {
 
     /**
      * getter method that returns the me scene
-     * @return
+     * @return VBox for the MeScene
      */
     public VBox getMeScene() {
         return meScene;
