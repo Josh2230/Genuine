@@ -39,7 +39,7 @@ daily activities that they have done.
 
 ## Package Structure
 
-The project is structured using the MVC design pattern pattern.
+The project is structured using the MVC design pattern.
 MVC stands for "Model, View, Design"
 The View represents what the user sees. This class builds the GUI 
 and helps stylize it (ie alight things to the center or place 
