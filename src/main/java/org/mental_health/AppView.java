@@ -44,6 +44,7 @@ import javafx.stage.Stage;
 import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
@@ -593,12 +594,19 @@ public class AppView {
      * Method that creates buttons with images of mood.
      */
     private void createButtonsForMood() {
-        // Loading images
-        Image veryBadImg = new Image("/final_project/veryBad.png");
-        Image poorImg = new Image("/final_project/poor.png");
-        Image mediumImg = new Image("/final_project/medium.png");
-        Image goodImg = new Image("/final_project/good.png");
-        Image excellentImg = new Image("/final_project/excellent.png");
+        // Loading images as stream
+        InputStream veryBadStream = AppMain.class.getClassLoader().getResourceAsStream("veryBad.png");
+        InputStream poorStream = AppMain.class.getClassLoader().getResourceAsStream("poor.png");
+        InputStream mediumStream = AppMain.class.getClassLoader().getResourceAsStream("medium.png");
+        InputStream goodStream = AppMain.class.getClassLoader().getResourceAsStream("good.png");
+        InputStream excellentStream = AppMain.class.getClassLoader().getResourceAsStream("excellent.png");
+
+        // load images
+        Image veryBadImg = new Image(veryBadStream);
+        Image poorImg = new Image(poorStream);
+        Image mediumImg = new Image(mediumStream);
+        Image goodImg = new Image(goodStream);
+        Image excellentImg = new Image(excellentStream);
 
         // Displaying images
         ImageView veryBadView = new ImageView(veryBadImg);
@@ -678,12 +686,19 @@ public class AppView {
         libraryButton = new Button();
         meButton = new Button();
 
-        // Loading images
-        Image chatBotImg = new Image("/final_project/chatBot.png");
-        Image communityImg = new Image("/final_project/community.png");
-        Image homeImg = new Image("/final_project/home.png");
-        Image libraryImg = new Image("/final_project/library.png");
-        Image meImg = new Image("/final_project/me.png");
+        // Loading images as stream
+        InputStream chatBotStream = AppMain.class.getClassLoader().getResourceAsStream("chatBot.png");
+        InputStream communityStream = AppMain.class.getClassLoader().getResourceAsStream("community.png");
+        InputStream homeStream = AppMain.class.getClassLoader().getResourceAsStream("home.png");
+        InputStream libraryStream = AppMain.class.getClassLoader().getResourceAsStream("library.png");
+        InputStream meStream = AppMain.class.getClassLoader().getResourceAsStream("me.png");
+
+        // loading images
+        Image chatBotImg = new Image(chatBotStream);
+        Image communityImg = new Image(communityStream);
+        Image homeImg = new Image(homeStream);
+        Image libraryImg = new Image(libraryStream);
+        Image meImg = new Image(meStream);
 
         // Displaying images
         ImageView chatBotView = new ImageView(chatBotImg);
