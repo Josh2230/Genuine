@@ -44,6 +44,7 @@ import javafx.stage.Stage;
 import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
@@ -140,6 +141,11 @@ public class AppView {
     private int index;
     private Button sendButton;
     private TextField userInput;
+    private TextField habit1;
+    private TextField habit2;
+    private TextField habit3;
+    private TextField habit4;
+    private TextField habit5;
 
     /**
      * Constructor to create a new AppView that instantiates the model
@@ -262,6 +268,9 @@ public class AppView {
 
         // Event handler that reacts to sendButton
         // Takes userInput and passes it to chatGPT and display the answer on screen.
+
+        //TODO getter method for send button
+        //TODO getter method for userMessageLabel
         sendButton.setOnAction(event -> {
             Label userMessageLabel = new Label(userInput.getText());
             //userMessageLabel.setWrapText(true);
@@ -417,6 +426,7 @@ public class AppView {
 
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
+        this.listAndPieChart.getStyleClass().add("list-chart");
 
         // Two VBoxes for habit list and habit pie chart
         this.habitList = new VBox();
@@ -450,6 +460,7 @@ public class AppView {
 
     /**
      * Refactored code to create the Habit buttons and add them to the scene
+     *
      */
     private void createHabitButtons() {
 
@@ -459,21 +470,36 @@ public class AppView {
         habitList.getChildren().add(habitContainer1);
         this.didExercise = new RadioButton();
         habitContainer1.getChildren().add(this.didExercise);
-        habitContainer1.getChildren().add(new TextField("Exercise"));
+        habit1 = new TextField("Exercise");
+        habit1.getStyleClass().add("habit1-css");
+        habit1.setTranslateY(-3);
+        habit1.setTranslateX(-8);
+
+        habitContainer1.getChildren().add(habit1);
 
         habitContainer2 = new HBox();
         habitContainer2.setSpacing(10);
         habitList.getChildren().add(habitContainer2);
         this.slept8Hours = new RadioButton();
         habitContainer2.getChildren().add(this.slept8Hours);
-        habitContainer2.getChildren().add(new TextField("Slept 7 hours"));
+        habit2 = new TextField("Slept 7 hours");
+        habit2.getStyleClass().add("habit2-css");
+        habit2.setTranslateY(-3);
+        habit2.setTranslateX(-8);
+
+        habitContainer2.getChildren().add(habit2);
 
         habitContainer3 = new HBox();
         habitContainer3.setSpacing(10);
         habitList.getChildren().add(habitContainer3);
         this.meditated = new RadioButton();
         habitContainer3.getChildren().add(this.meditated);
-        habitContainer3.getChildren().add(new TextField("Meditate"));
+        habit3 = new TextField("Meditate");
+        habit3.getStyleClass().add("habit3-css");
+        habit3.setTranslateY(-3);
+        habit3.setTranslateX(-8);
+
+        habitContainer3.getChildren().add(habit3);
 
 
         habitContainer4 = new HBox();
@@ -481,14 +507,24 @@ public class AppView {
         habitList.getChildren().add(habitContainer4);
         this.journaled = new RadioButton();
         habitContainer4.getChildren().add(this.journaled);
-        habitContainer4.getChildren().add(new TextField("Journaled"));
+        habit4 = new TextField("Journaled");
+        habit4.getStyleClass().add("habit4-css");
+        habit4.setTranslateY(-3);
+        habit4.setTranslateX(-8);
+
+        habitContainer4.getChildren().add(habit4);
 
         habitContainer5 = new HBox();
         habitContainer5.setSpacing(10);
         habitList.getChildren().add(habitContainer5);
         this.relaxed = new RadioButton();
         habitContainer5.getChildren().add(this.relaxed);
-        habitContainer5.getChildren().add(new TextField("Say 'Thank You' 5 times"));
+        habit5 = new TextField("Say 'Thank You' 5 times");
+        habit5.getStyleClass().add("habit5-css");
+        habit5.setTranslateY(-3);
+        habit5.setTranslateX(-8);
+
+        habitContainer5.getChildren().add(habit5);
 
         // create a arraylist for habit buttons and add them
         habitButtons = new ArrayList<>();
@@ -556,14 +592,22 @@ public class AppView {
 
     /**
      * Method that creates buttons with images of mood.
+     * Due to limitations for styling, this had to all be done here
      */
     private void createButtonsForMood() {
-        // Loading images
-        Image veryBadImg = new Image("/final_project/veryBad.png");
-        Image poorImg = new Image("/final_project/poor.png");
-        Image mediumImg = new Image("/final_project/medium.png");
-        Image goodImg = new Image("/final_project/good.png");
-        Image excellentImg = new Image("/final_project/excellent.png");
+        // Loading images as stream
+        InputStream veryBadStream = AppMain.class.getClassLoader().getResourceAsStream("veryBad.png");
+        InputStream poorStream = AppMain.class.getClassLoader().getResourceAsStream("poor.png");
+        InputStream mediumStream = AppMain.class.getClassLoader().getResourceAsStream("medium.png");
+        InputStream goodStream = AppMain.class.getClassLoader().getResourceAsStream("good.png");
+        InputStream excellentStream = AppMain.class.getClassLoader().getResourceAsStream("excellent.png");
+
+        // load images
+        Image veryBadImg = new Image(veryBadStream);
+        Image poorImg = new Image(poorStream);
+        Image mediumImg = new Image(mediumStream);
+        Image goodImg = new Image(goodStream);
+        Image excellentImg = new Image(excellentStream);
 
         // Displaying images
         ImageView veryBadView = new ImageView(veryBadImg);
@@ -643,12 +687,19 @@ public class AppView {
         libraryButton = new Button();
         meButton = new Button();
 
-        // Loading images
-        Image chatBotImg = new Image("/final_project/chatBot.png");
-        Image communityImg = new Image("/final_project/community.png");
-        Image homeImg = new Image("/final_project/home.png");
-        Image libraryImg = new Image("/final_project/library.png");
-        Image meImg = new Image("/final_project/me.png");
+        // Loading images as stream
+        InputStream chatBotStream = AppMain.class.getClassLoader().getResourceAsStream("chatBot.png");
+        InputStream communityStream = AppMain.class.getClassLoader().getResourceAsStream("community.png");
+        InputStream homeStream = AppMain.class.getClassLoader().getResourceAsStream("home.png");
+        InputStream libraryStream = AppMain.class.getClassLoader().getResourceAsStream("library.png");
+        InputStream meStream = AppMain.class.getClassLoader().getResourceAsStream("me.png");
+
+        // loading images
+        Image chatBotImg = new Image(chatBotStream);
+        Image communityImg = new Image(communityStream);
+        Image homeImg = new Image(homeStream);
+        Image libraryImg = new Image(libraryStream);
+        Image meImg = new Image(meStream);
 
         // Displaying images
         ImageView chatBotView = new ImageView(chatBotImg);
@@ -717,13 +768,17 @@ public class AppView {
         return chatBotScene;
     }
 
+    /**
+     * Getter method for the NavBarScene
+     * @return VBox of the NavBarScene
+     */
     public VBox getNavBarScene() {
         return navBarScene;
     }
 
     /**
      * Getter method to return the Progresslbl
-     * @return Label
+     * @return Label of Progresslbl
      */
     public Label getProgresslbl(){
         return progresslbl;
@@ -731,7 +786,7 @@ public class AppView {
 
     /**
      * Getter method for the ChatBotButton
-     * @return Button
+     * @return Button of ChatBotButton
      */
     public Button getChatBotButton() {
         return chatBotButton;
@@ -739,7 +794,7 @@ public class AppView {
 
     /**
      * Getter method for the CommunityButton
-     * @return Button
+     * @return Button for CommunityButton
      */
     public Button getCommunityButton() {
         return communityButton;
@@ -747,7 +802,7 @@ public class AppView {
 
     /**
      * Getter method for the HomeButton
-     * @return Button
+     * @return Button for HomeButton
      */
     public Button getHomeButton() {
         return homeButton;
@@ -755,7 +810,7 @@ public class AppView {
 
     /**
      * Getter method for the LibraryButton
-     * @return Button
+     * @return Button for the LibraryButton
      */
     public Button getLibraryButton() {
         return libraryButton;
@@ -763,7 +818,7 @@ public class AppView {
 
     /**
      * Getter Method for the meButton
-     * @return Button
+     * @return Button for the MeButton
      */
     public Button getMeButton() {
         return meButton;
@@ -795,15 +850,15 @@ public class AppView {
 
     /**
      * Getter method for the edit button
-     * @return
+     * @return Button EditButton
      */
     public Button getEditButton(){
         return editButton;
     }
 
     /**
-     * Getter method for line chart
-     * @return
+     * Getter method for bar chart
+     * @return LineChart representing barChart
      */
     public LineChart<String, Number> getBarChart(){
         return lineChart;
@@ -811,7 +866,7 @@ public class AppView {
 
     /**
      * getter method that returns the community scene
-     * @return
+     * @return VBoc of communityScene
      */
     public VBox getCommunityScene() {
         return communityScene;
@@ -819,7 +874,7 @@ public class AppView {
 
     /**
      * getter method that gets the library scene
-     * @return
+     * @return VBox of the LibraryScene
      */
     public VBox getLibraryScene() {
         return libraryScene;
@@ -827,7 +882,7 @@ public class AppView {
 
     /**
      * getter method that returns the me scene
-     * @return
+     * @return VBox for the MeScene
      */
     public VBox getMeScene() {
         return meScene;
