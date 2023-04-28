@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AppModelTest {
 
     @BeforeEach
-    void setUp() {
+    void setUp() { AppModel theModel = new AppModel();
     }
 
     @AfterEach
@@ -38,8 +38,44 @@ class AppModelTest {
     }
 
     @Test
-    @DisplayName("WOop")
-    void testThis() {
+    @DisplayName("testUpdate_Day_Mood")
+    void testUpdate_Date_Mood() {
+
+    }
+
+    @Test
+    @DisplayName("testGetMoodForDate")
+    void testGetMoodForDate() {
+
+    }
+
+    @Test
+    @DisplayName("testGetDate")
+    void testGetDate() {
+
+    }
+
+    @Test
+    @DisplayName("testIsIsChecked")
+    void testIsIsChecked() {
+
+    }
+
+    @Test
+    @DisplayName("testIsCheckedProperty")
+    void testIsCheckedProperty() {
+
+    }
+
+    @Test
+    @DisplayName("testIsIsUnchecked")
+    void testIsIsUnchecked() {
+
+    }
+
+    @Test
+    @DisplayName("testIsUncheckedProperty")
+    void testIsUncheckedProperty() {
 
     }
 }
