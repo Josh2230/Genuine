@@ -40,7 +40,6 @@ class AppModelTest {
     @Test
     @DisplayName("testUpdate_Day_Mood")
     void testUpdate_Date_Mood() {
-
     }
 
     @Test

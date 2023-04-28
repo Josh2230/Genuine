@@ -30,12 +30,27 @@ Yuki Yao is a sophmore computer science major
 
 Ahmad is a junior computer engineering major
 
-## Project Summary 
-//TODO
+## Project Summary
 
 The project is a mental health app. It is meant to allow users to track 
 their overall mental well-being as well as taking quick note of healthy 
-daily activities that they have done.
+daily activities that they have done. Users can also talk to an AI 
+chatbot to ask any question they want.
+
+The main purpose of this app is to help people improve their mental health
+and to provide an intuitive way to push themselves in the right direction.
+
+There are currently two available tabs in the app. The home screen is the 
+main tab, and the one the user starts on. It contains all the personal 
+information that is currently tracked. Users can select their overall mood 
+for the day so that it can later be displayed as a trend in the chart below. 
+There are also five checkboxes that show different daily activities that 
+are recommended to help maintain wellbeing. Users can check them off to see 
+if there is anything more that they can do.
+
+The second currently available tab is a chatbot that one can use to ask 
+questions if one feels lost or needs ideas. All the other tabs are currently 
+unavailbale as they have not been developed yet.
 
 ## Package Structure
 
