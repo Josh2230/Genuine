@@ -191,6 +191,14 @@ public class AppView {
     public AppView(AppModel theModel){
         this.theModel = theModel;
         initRootSceneGraph();
+        initStyling();
+    }
+
+    /**
+     * Method that initializes the styling of the view
+     */
+    private void initStyling() {
+
     }
 
     /**
@@ -869,13 +877,6 @@ public class AppView {
      */
     public VBox getMeScene() {
         return meScene;
-    }
-
-    /**
-     * Method that initializes the styling of the view
-     */
-    private void initStyling() {
-
     }
 }
 
