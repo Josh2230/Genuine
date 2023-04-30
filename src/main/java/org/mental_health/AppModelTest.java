@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AppModelTest {
 
     @BeforeEach
-    void setUp() { AppModel theModel = new AppModel();
+    void setUp() {
     }
 
     @AfterEach
@@ -40,6 +40,7 @@ class AppModelTest {
     @Test
     @DisplayName("testUpdate_Day_Mood")
     void testUpdate_Date_Mood() {
+        System.out.println("BEANS");
     }
 
     @Test
