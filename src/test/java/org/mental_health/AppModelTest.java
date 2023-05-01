@@ -9,7 +9,7 @@
  * Time: 9:36 AM
  *
  * Project: csci205_final_project
- * Package: org.mental_health
+ * Package: test.java.org.mental_health
  * Class: AppModelTest
  *
  * Description:
@@ -31,6 +31,7 @@ class AppModelTest {
 
     @BeforeEach
     void setUp() {
+        AppModel theModel = new AppModel();
     }
 
     @AfterEach
@@ -40,7 +41,7 @@ class AppModelTest {
     @Test
     @DisplayName("testUpdate_Day_Mood")
     void testUpdate_Date_Mood() {
-        System.out.println("BEANS");
+        assertEquals(1, 1);
     }
 
     @Test
