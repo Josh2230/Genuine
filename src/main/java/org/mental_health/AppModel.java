@@ -30,15 +30,30 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AppModel {
-    /** simple boolean to check if box is checked */
+    /**
+     * simple boolean to check if box is checked
+     */
     private SimpleBooleanProperty isChecked;
-    /** simple boolean to check if box is unchecked */
+    /**
+     * simple boolean to check if box is unchecked
+     */
     private SimpleBooleanProperty isUnchecked;
-    /** HashMap that stores the date and Mood of the Day*/
+    /**
+     * HashMap that stores the date and Mood of the Day
+     */
     public static HashMap<LocalDate, String> map = new HashMap<>();
-    /** get the key in the hashmap to access the local dates */
+    /**
+     * get the key in the hashmap to access the local dates
+     */
     private LocalDate key;
 
+    /**
+     * Constructor to create a new app model
+     */
+    public AppModel(){
+        this.isChecked = new SimpleBooleanProperty(true);
+        this.isUnchecked = new SimpleBooleanProperty(false);
+    }
 
     /**
      * When each Day Mood Button is Pressed, This method is called
@@ -75,23 +90,18 @@ public class AppModel {
         }
     }
 
+    /**
+     * Method to get the LocalDate
+     * used to get the date at the moment the button is pressed
+     *
+     * @return LocalDate representing the current date
+     */
     public LocalDate getDate(){
         for (LocalDate keys : map.keySet()){
             key = keys;
         }
         return key;
     }
-
-
-    /**
-     * Constructor to create a new app model
-     */
-    public AppModel(){
-        this.isChecked = new SimpleBooleanProperty(true);
-        this.isUnchecked = new SimpleBooleanProperty(false);
-    }
-
-
 
     /**
      * getter method for isChecked boolean
@@ -125,7 +135,13 @@ public class AppModel {
         return isUnchecked;
     }
 
-
+    /**
+     * Get a chatGPTBot to answer some text
+     *
+     * @param text input
+     * @return a chatbot with the text given to it so that it can use it
+     * @throws Exception
+     */
     public String callChatGPT(String text) throws Exception {
         ChatGPT chatBot = new ChatGPT();
         return chatBot.chatGPT(text);

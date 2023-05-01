@@ -53,36 +53,60 @@ import java.util.Scanner;
  * create the view for the mental health app
  */
 public class AppView {
-    /** store the model */
+    /**
+     * store the model
+     */
     private AppModel theModel;
 
-    /** create a new vBox homeScene */
+    /**
+     * create a new vBox homeScene
+     */
     private VBox homeScene;
-    /** Create a new VBox for chatBotScene */
+    /**
+     * Create a new VBox for chatBotScene
+     */
     private VBox chatBotScene;
 
-    /** HBox that will store the mood faces*/
+    /**
+     * HBox that will store the mood faces
+     */
     private HBox hMoods;
-    /** HBox that will store the label to ask user how they are feeling */
+    /**
+     * HBox that will store the label to ask user how they are feeling
+     */
     private HBox hMoodsQuestionBox;
-    /** label that will write how are you feeling */
+    /**
+     * label that will write how are you feeling
+     */
     private Label moodQuestionLabel;
-    /** HBox to store all the mood labels */
+    /**
+     * HBox to store all the mood labels
+     */
     private HBox moodLabels;
-    /** label for the title of habit tracking */
+    /**
+     * label for the title of habit tracking
+     */
     private Label habitTrackingLabel;
 
     /**
      * Create the container for the checkboxes and the graph next to it.
      */
     private VBox habitTrackerScene;
-    /** create a line chart to save the data stored in the file */
+    /**
+     * create a line chart to save the data stored in the file
+     */
     private LineChart<String, Number> lineChart;
-    /** Hbox to store the habit trackers and chart */
+    /**
+     * Hbox to store the habit trackers and chart
+     */
     private HBox listAndPieChart;
-    /** store the habit lists in a VBox */
+    /**
+     * store the habit lists in a VBox
+     */
     private VBox habitList;
-    /** store the chart for habits in a VBox */
+    /**
+     * store the chart for habits in a VBox
+     */
     private VBox habitPieChart;
 
     /**
@@ -94,15 +118,25 @@ public class AppView {
     private RadioButton journaled;
     private RadioButton relaxed;
 
-    /** store the mood question scene in a VBox */
+    /**
+     * store the mood question scene in a VBox
+     */
     private VBox moodQuestionScene;
-    /** array list will be used to get access to all the buttons */
+    /**
+     * array list will be used to get access to all the buttons
+     */
     private ArrayList<Button> buttonsArray;
-    /** store the progress bar */
+    /**
+     * store the progress bar
+     */
     private ProgressBar habitProgress;
-    /** array list to get access to the radio buttons */
+    /**
+     * array list to get access to the radio buttons
+     */
     private ArrayList<RadioButton> habitButtons;
-    /** progress label */
+    /**
+     * progress label
+     */
     private Label progresslbl;
 
     private VBox navBarScene;
@@ -122,7 +156,6 @@ public class AppView {
     /**
      * Buttons for menu at bottom of app
      */
-
     private Button chatBotButton;
     private Button communityButton;
     private Button homeButton;
@@ -140,6 +173,10 @@ public class AppView {
     private ArrayList<Label> messages;
     private int index;
     private Button sendButton;
+
+    /**
+     * Text fields for habits and user inputs
+     */
     private TextField userInput;
     private TextField habit1;
     private TextField habit2;
@@ -154,8 +191,14 @@ public class AppView {
     public AppView(AppModel theModel){
         this.theModel = theModel;
         initRootSceneGraph();
+        initStyling();
+    }
 
-        //initChatBotSceneGraph();
+    /**
+     * Method that initializes the styling of the view
+     */
+    private void initStyling() {
+
     }
 
     /**
@@ -185,7 +228,6 @@ public class AppView {
         rootScene.getChildren().add(navBarBox);
         navBarBox.setAlignment(Pos.BOTTOM_CENTER);
     }
-
 
     /**
      * scene graph that will create home scene to be displayed
@@ -266,15 +308,10 @@ public class AppView {
 
         chatBotScene.getChildren().add(userInputHBox);
 
-        // Event handler that reacts to sendButton
-        // Takes userInput and passes it to chatGPT and display the answer on screen.
-
         //TODO getter method for send button
         //TODO getter method for userMessageLabel
         sendButton.setOnAction(event -> {
             Label userMessageLabel = new Label(userInput.getText());
-            //userMessageLabel.setWrapText(true);
-            //userMessageLabel.setMaxWidth(200);
             userMessageLabel.getStyleClass().add("user-message-label");
 
             // Aligning the message
@@ -292,8 +329,6 @@ public class AppView {
 
                 // Encapsulate the output of ChatGPT into label and add CSS
                 Label chatGPTMessageLabel = new Label(chatGPTOutput);
-                //chatGPTMessageLabel.setWrapText(true);
-                //chatGPTMessageLabel.setMaxWidth(200);
                 chatGPTMessageLabel.getStyleClass().add("chatgpt-message-label");
 
                 // Aligning the message
@@ -308,26 +343,6 @@ public class AppView {
                 throw new RuntimeException(e);
             }
         });
-
-        /*// ArrayList that stores all the messages
-        messages = new ArrayList<>();
-
-        // Index of arrayList to identify whether the message is by user or the AI
-        index = 0;
-
-        // Event handler to add texts into arrayList
-        sendButton.setOnAction(event -> {
-            Label messageLabel = new Label("I'm a message");
-            messageLabel.getStyleClass().add("message-label");
-            messages.add(messageLabel);
-            if(index %2==0){
-                messages.get(index).setAlignment(Pos.CENTER_LEFT);
-            }else{
-                messages.get(index).setAlignment(Pos.CENTER_RIGHT);
-            }
-            messageBox.getChildren().add(messages.get(index));
-            index++;
-        });*/
     }
 
     /**
@@ -392,8 +407,6 @@ public class AppView {
         // add lineChart to css
         lineChart.getStyleClass().add("mood-graph");
 
-        // Set width of bars to 15 pixels
-        //lineChart.setBarGap(12);
         // Set the title of the bar chart
         lineChart.setTitle("Daily Mood");
 
@@ -422,8 +435,6 @@ public class AppView {
         // add the label to the Hbox for the label
         habitTrackerTitleBox.getChildren().add(habitTrackingLabel);
 
-        // add the edit button to the HBox
-
         // HBox as container for list and pie chart
         this.listAndPieChart = new HBox();
         this.listAndPieChart.getStyleClass().add("list-chart");
@@ -451,16 +462,12 @@ public class AppView {
 
         createHabitButtons();
 
-        //add the buttons to habitList
-        //this.habitList.getChildren().addAll(didExercise, slept8Hours, meditated, journaled, relaxed);
-
         createProgressBar();
 
     }
 
     /**
      * Refactored code to create the Habit buttons and add them to the scene
-     *
      */
     private void createHabitButtons() {
 
@@ -552,7 +559,6 @@ public class AppView {
         // add the labels and progress bar to the habitPieChart VBox
         habitPieChart.getChildren().add(habitProgress);
         habitPieChart.getChildren().add(progresslbl);
-
     }
 
     /**
@@ -667,18 +673,10 @@ public class AppView {
      * navigation bar to switch between scenes
      */
     public void initNavBar() {
-        // Parent scene for the Navigation Bar
-        //this.navBarScene = new VBox();
-        // add the navBarScene VBox to css
-        //navBarScene.getStyleClass().add("nav-bar-scene");
 
         // create the HBox for nav bar
         navBarBox = new HBox();
         navBarBox.getStyleClass().add("nav-bar-box");
-
-        // Adding the navBarBox to the parent navBarScene
-        //this.navBarScene.getChildren().add(navBarBox);
-
 
         // create 5 buttons for the navigation bar
         chatBotButton = new Button();
@@ -735,13 +733,6 @@ public class AppView {
         navBarBox.getChildren().add(homeButton);
         navBarBox.getChildren().add(libraryButton);
         navBarBox.getChildren().add(meButton);
-    }
-
-    /**
-     * InitStyling Method (may or may not be used)
-     */
-    private void initStyling() {
-
     }
 
     /**
@@ -887,8 +878,5 @@ public class AppView {
     public VBox getMeScene() {
         return meScene;
     }
-
-
-
 }
 
