@@ -33,7 +33,10 @@ public class AppMain extends Application {
     private AppModel theModel;
     private AppView theView;
     private AppController theController;
-    /** Instance variable for stages*/
+
+    /**
+     * Instance variable for stages
+     */
     private Stage stage;
 
     /**
@@ -44,6 +47,8 @@ public class AppMain extends Application {
     @Override
     public void init() throws Exception {
         super.init();
+
+        //instantiate the fields
         this.theModel = new AppModel();
         this.theView = new AppView(theModel);
         this.theController = new AppController(theModel, theView);
@@ -60,14 +65,16 @@ public class AppMain extends Application {
      */
     @Override
     public void start(Stage primaryStage) {
+        //set the main scene and stage
         stage = primaryStage;
         Scene rootScene = new Scene(this.theView.getRootScene());
-        //Scene chatBotScene = new Scene(this.theView.getChatBotScene());
 
+        //import the CSS file resources
         rootScene.getStylesheets().add(getClass()
                 .getResource("/final_project/final_project.css")
                 .toExternalForm());
 
+        //format, add the root scene, stylize, and show it
         stage.setTitle("Genuine - Mental Health App for Students");
         stage.setScene(rootScene);
         stage.sizeToScene();
@@ -77,7 +84,7 @@ public class AppMain extends Application {
     /**
      * Standard main program for a JavaFX application
      *
-     * @param args
+     * @param args String[] args
      */
     public static void main(String[] args) {
         launch(args);

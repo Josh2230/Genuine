@@ -13,7 +13,7 @@
  * Class: AppController
  *
  * Description:
- *
+ * Controller class for the mental health app MVC design
  * ****************************************
  */
 
@@ -31,17 +31,29 @@ import java.time.LocalDate;
 import java.util.*;
 
 public class AppController {
-    /** create an object of the model to use in the controller */
+    /**
+     * create an object of the model to use in the controller
+     */
     private AppModel theModel;
-    /** create an object of the view to use in the controller */
+    /**
+     * create an object of the view to use in the controller
+     */
     private AppView theView;
-    /** keep track of progress for the progress bar */
+    /**
+     * keep track of progress for the progress bar
+     */
     private double progress = 0;
-    /** keep track of the progress lbl to see if all habits are finished */
+    /**
+     * keep track of the progress lbl to see if all habits are finished
+     */
     private int progresslbl = 0;
-    /** create a arraylist to store all the moods tracked on the file */
+    /**
+     * create a arraylist to store all the moods tracked on the file
+     */
     private ArrayList<String> moodHolder;
-    /** create a tree with a comparator to sort by local date */
+    /**
+     * create a tree with a comparator to sort by local date
+     */
     private Map<LocalDate, String> uniqueTree;
 
     /**
@@ -70,7 +82,7 @@ public class AppController {
     }
 
     /**
-     * handle the event handlers
+     * initialize the event handlers
      */
     private void initEventHandlers() throws IOException {
 
@@ -230,13 +242,4 @@ public class AppController {
                 e.getMessage();
             }
     }
-
-    /**
-     * create bindings as necessary
-     */
-    private void initBindings(){
-
-    }
-
-
 }
