@@ -81,4 +81,4 @@ images and text files that the program uses build the GUI.
 JavaFX --- Version 17 --- https://openjfx.io/
 
 ## Video Presentation URL
-//TODO
+https://youtu.be/NReBDelxqV8 
